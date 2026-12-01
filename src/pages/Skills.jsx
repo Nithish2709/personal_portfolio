@@ -15,7 +15,7 @@ export default function Skills() {
           <p>Grouped by domain. No percentage levels — just the tools I work with.</p>
         </div>
 
-        {skills.groups.map((group, idx) => (
+        {skills.groups.map((group) => (
           <div key={group.title} className="skill-group">
             <h3>{group.title}</h3>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>

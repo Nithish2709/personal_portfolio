@@ -1,134 +1,127 @@
-# Cyber City Portfolio
+# 🏴‍☠️ Treasure Island — 3D Portfolio Adventure
 
-A personal portfolio website for **Nithish K**, B.Tech AI & Data Science student at Sri Eshwar College of Engineering. The site feels like exploring a cyber city — an illustrated map homepage with 8 numbered districts, a walking mini-me character, and district gates that sequence the experience.
+An interactive, fully animated 3D landing page and portfolio built with **Three.js**, **GSAP**, and **React**. It recreates the classic hand-drawn pirate treasure island map as a living, explorable 3D world with procedural geometry, shader-driven ocean waves, landmark animations, and scroll-driven camera flights.
 
-## Tech Stack
+---
 
-- **React + Vite** — chosen for component-based structure, fast dev server, and straightforward static deployment to GitHub Pages or Netlify. All content lives in `src/content/content.json` so facts can be edited without touching layout code.
-- **Plain CSS** with CSS custom properties for the cyber city design system (no CSS framework).
-- **No router dependency** — client-side view switching is handled with React state to keep dependencies minimal.
+## 🌟 Visual Style & Features
 
-## Design System
+* **Painterly Stylized 3D Aesthetic**: Low-poly warm parchment palette matching authentic antique cartography.
+* **100% Procedural 3D Geometry**: Every element (island terrain, mountains, palm trees, skull rock, waterfall, pirate ships, watchtower, sea serpent, and treasure chest) is built in code using Three.js primitives and buffers — **no external 3D model files required**.
+* **Living Shader Ocean**:
+  * Multi-octave wave vertex displacement.
+  * Depth-based color gradients from shallow turquoise (`#14b8a6`) to deep ocean navy (`#0a2b42`).
+  * Dynamic shoreline surf wash and specular sun sparkle reflections.
+* **Live Landmark Animations**:
+  * 🌊 **Hidden Waterfall**: Animated falling water stream texture with mist particle system.
+  * 💀 **Skull Rock**: Giant stone skull with pulsing mystical violet/amber ember eye sockets.
+  * 🦜 **Parrot Point**: Scarlet Macaw perched on the volcanic summit with flapping wings and circular flight loops.
+  * 🏴‍☠️ **Pirate Watchtower**: Coastal timber tower with a waving black Jolly Roger flag and smoking brazier.
+  * ⛵ **Two Pirate Ships**: Wrecked galleon tilted on the reef and a 3-masted ship bobbing on ocean waves.
+  * 🐉 **Sea Serpent**: Multi-humped animated sea monster undulating through the eastern waters.
+  * 💰 **Treasure Cove**: Iron-bound chest with an animated opening/closing lid, gold glow, and a pulsing red **'✕'**.
+  * 🔴 **Marching Red Trail**: Dynamic 3D dashed path with animated marching-ants offset connecting stops 1 to 8.
+  * ☁️ **Atmospheric Sky**: Low-poly clouds drifting across the island.
+* **Scroll-Driven Camera**:
+  * High-overhead map overview in the hero section.
+  * Sweeping, curved camera flights as the user scrolls, leading into detailed portfolio sections.
+* **Interactive Waypoints**:
+  * 8 clickable numbered markers with soft golden hover glows.
+  * Clicking any marker flies the 3D camera directly to that landmark and opens a parchment card.
+* **Performance Optimized**:
+  * Target 60 FPS on mid-range devices.
+  * Instanced vegetation (`InstancedMesh`) for palm trees.
+  * Automatic render pausing when the browser tab is hidden (`visibilitychange`).
 
-The design follows the [frontend-design skill](https://github.com/anthropics/skills) principles: deliberate, opinionated choices grounded in the cyber city subject matter, avoiding AI-generated defaults.
+---
 
-**Color palette:**
-- `--bg-deep: #0a0a0f` — deep space background
-- `--bg-panel: #141421` — content panel background
-- `--neon-cyan: #00f3ff` — primary accent
-- `--neon-magenta: #ff00ff` — secondary accent
-- `--neon-amber: #ffb400` — accent for alerts/highlights
+## 🗺️ The 8 Island Waypoints
 
-**Typography:**
-- `--font-mono`: JetBrains Mono / Fira Code / Consolas — for headings, labels, data
-- `--font-sans`: Inter / system sans — for body text
+| # | Location | Theme | Content Focus |
+|---|---|---|---|
+| **1** | **Shipwreck Shores** | West Reef Wreckage | Origin & Journey |
+| **2** | **Parrot Point** | Volcanic Summit | Technical Skills & Frameworks |
+| **3** | **Jungle Pass** | Treetop Suspension Trail | AI Project (SchemeOrchestra) |
+| **4** | **Hidden Waterfall** | Central Cascade & Lagoon | Internship (XYlofy AI Analytics) |
+| **5** | **Skull Rock** | East Sea Cliff Skull | Coding Achievements (LeetCode/Rank) |
+| **6** | **Pirate's Lookout** | Coastal Timber Tower | Education Timeline |
+| **7** | **Cave of Whispers** | Southern Cavern | Professional Certifications |
+| **8** | **Treasure Cove** | South-East Beach Chest | Contact & Resume Download |
 
-## File Structure
+---
 
-```
-portfolio/
-├── index.html
-├── src/
-│   ├── content/
-│   │   └── content.json        # All editable content
-│   ├── components/
-│   │   ├── CityMap.jsx         # Illustrated map homepage
-│   │   ├── DistrictMarker.jsx  # Clickable district markers
-│   │   ├── MiniMe.jsx          # Walking sprite character
-│   │   ├── Gate.jsx            # End-of-page district navigation
-│   │   ├── SkipToList.jsx      # Text menu for accessibility
-│   │   └── BackToMap.jsx       # Return to map button
-│   ├── pages/
-│   │   ├── About.jsx           # District 1: Start Gate
-│   │   ├── Skills.jsx          # District 2: Skill Tower
-│   │   ├── Projects.jsx        # District 3: Project Quarter
-│   │   ├── Internship.jsx      # District 4: Internship Plaza
-│   │   ├── Education.jsx       # District 5: Education Block
-│   │   ├── Achievements.jsx    # District 6: Achievement Arena
-│   │   ├── Certifications.jsx  # District 7: Certification Hall
-│   │   └── Contact.jsx         # District 8: Treasure Vault
-│   ├── App.jsx                 # View state management
-│   ├── main.jsx                # Entry point
-│   └── index.css               # Cyber city styles
-├── public/
-│   ├── city-map.svg            # Placeholder city artwork
-│   └── sprite-minime.svg       # Placeholder mini-me sprite
-├── CONTENT_TODO.md             # Unresolved content items
-├── README.md                   # This file
-├── package.json
-└── vite.config.js
-```
+## 🚀 Getting Started
 
-## Getting Started
-
-### Install dependencies
-
+### 1. Install Dependencies
 ```bash
 npm install
 ```
 
-### Run development server
-
+### 2. Start Development Server
 ```bash
 npm run dev
 ```
+Open your browser at `http://localhost:5173`.
 
-The site will be available at `http://localhost:5173`.
-
-### Build for production
-
+### 3. Build for Production
 ```bash
 npm run build
 ```
+Outputs a static bundle to `dist/`, ready for deployment to **Vercel**, **Netlify**, or **GitHub Pages**.
 
-Output goes to `dist/`, ready for static hosting.
-
-### Deploy
-
-**GitHub Pages:**
+### 4. Run Linter
 ```bash
-# Add to package.json scripts:
-"deploy": "gh-pages -d dist"
-npm install --save-dev gh-pages
-npm run build
-npm run deploy
+npm run lint
 ```
 
-**Netlify:**
-Connect your GitHub repo, set build command to `npm run build`, publish directory to `dist`.
+---
 
-## How to Swap Assets
+## 🛠️ Customization Guide
 
-| Asset | File | Replace with |
-|-------|------|--------------|
-| City map | `public/city-map.svg` | Your illustrated cyber city SVG |
-| Mini-me sprite | `public/sprite-minime.svg` | Your character SVG (40×40) |
-| Photo | In `About.jsx` | Your photo image |
-| Resume | `public/assets/resume.pdf` | Your PDF resume |
-| Content facts | `src/content/content.json` | Edit names, URLs, scores, etc. |
+You can customize the project by editing the modular configuration files:
 
-## Accessibility
+### 1. Waypoint Text & Coordinates
+Edit [`src/constants/waypointData.js`](file:///c:/Users/knith/Downloads/All_projects/port/portfolio/src/constants/waypointData.js):
+* `WAYPOINTS`: Change landmark names, titles, camera angles, coordinates, and descriptions.
+* `PROJECTS_DATA`: Edit project names, taglines, technologies, and GitHub / Live links.
 
-- All districts reachable by keyboard with visible focus styles
-- Semantic HTML (`nav`, `main`, `section`, ordered headings)
-- Alt text on images; decorative images marked `aria-hidden`
-- WCAG AA contrast on content panels
-- "Skip to list" text menu as a text equivalent for the map
-- Reduced motion: walking animation replaced with instant fade
+### 2. Ocean & Terrain Colors
+* **Ocean Shader**: In [`src/3d/Ocean.js`](file:///c:/Users/knith/Downloads/All_projects/port/portfolio/src/3d/Ocean.js), adjust `uDeepColor`, `uShallowColor`, and `uFoamColor`.
+* **Island Terrain**: In [`src/3d/IslandGeometry.js`](file:///c:/Users/knith/Downloads/All_projects/port/portfolio/src/3d/IslandGeometry.js), customize `sandColor`, `jungleColor`, and `mountainStone`.
 
-## Performance
+### 3. Typography & Styling
+Edit [`src/styles/treasureIsland.css`](file:///c:/Users/knith/Downloads/All_projects/port/portfolio/src/styles/treasureIsland.css):
+* Fonts used: `Cinzel` (display headings), `IM Fell English` (antique quotes & titles), and `Crimson Text` (body text).
+* Color variables in `:root` (`--parchment`, `--ink-dark`, `--accent-red`, `--accent-gold`).
 
-- Target under 2 seconds on mid-range phone over 4G
-- SVG assets (scalable, small)
-- Lazy-load images when real photos are added
-- CSS transforms for sprite animation (no heavy libraries)
+---
 
-## Definition of Done
+## 📁 File Structure
 
-- [x] Every district opens via mini-me animation
-- [x] Every section page ends with a gate to the next district in order
-- [x] All content comes from `content.json`
-- [x] Works with keyboard only and with reduced motion
-- [ ] Loads and reads well on a 375px phone (needs testing with real assets)
-- [x] No phone number on the site
-- [x] `CONTENT_TODO.md` lists every unresolved fact
+```
+portfolio/
+├── index.html                           # Google Fonts & entry HTML
+├── package.json                         # Three.js, GSAP, React, Vite
+├── README.md                            # Documentation & customization guide
+├── src/
+│   ├── main.jsx                         # App mount
+│   ├── App.jsx                          # Main controller & scroll listener
+│   ├── 3d/
+│   │   ├── IslandScene.js               # Core Three.js renderer, lighting, loop
+│   │   ├── IslandGeometry.js            # Procedural island mesh (sand, jungle, peaks)
+│   │   ├── Ocean.js                     # Custom shader ocean with waves & foam
+│   │   ├── Vegetation.js                # Instanced swaying palm trees
+│   │   ├── Landmarks.js                 # Procedural skull, waterfall, ships, serpent, chest
+│   │   ├── DashedTrail.js               # Marching-ants 3D trail & markers (1-8)
+│   │   └── CameraController.js          # GSAP curved camera flight & controls
+│   ├── components/
+│   │   ├── Canvas3D.jsx                 # Three.js React canvas wrapper
+│   │   ├── UIOverlay.jsx                # Title banner, Quote scroll, Legend, Compass
+│   │   ├── WaypointCard.jsx             # Parchment popup card
+│   │   ├── PortfolioSections.jsx        # About, Projects, Skills, Contact sections
+│   │   └── LoadingScreen.jsx            # Rotating compass loading screen
+│   ├── constants/
+│   │   └── waypointData.js              # Waypoint details and project metadata
+│   └── styles/
+│       └── treasureIsland.css           # Complete antique parchment styling
+```

@@ -1,83 +1,89 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 
 /**
- * MiniMe - swappable sprite character that walks along a dotted path.
- * The sprite asset (public/sprite-minime.svg) can be replaced later.
- * Position is controlled by the parent; walking animation is internal.
+ * MiniMe - Animated explorer sprite character that walks along the island trail.
+ * Position is represented as percentage coordinates ({ x, y }) matching the responsive map.
  */
 export default function MiniMe({ position, isWalking, targetPosition, onWalkComplete, reducedMotion }) {
-  const currentPosRef = useRef(position);
-  const [walkProgress, setWalkProgress] = useState(0);
+  const [currentPos, setCurrentPos] = useState(position);
+  const startPosRef = useRef(position);
 
-  useEffect(() => {
-    currentPosRef.current = position;
-  }, [position]);
-
+  // Animate walking smoothly between current position and target position
   useEffect(() => {
     if (!isWalking || reducedMotion || !targetPosition) {
-      setWalkProgress(0);
-      if (reducedMotion && onWalkComplete) onWalkComplete();
+      if (reducedMotion && onWalkComplete) {
+        onWalkComplete();
+      }
       return;
     }
 
-    const duration = 1800;
-    const start = performance.now();
-    const startPos = { ...currentPosRef.current };
+    const duration = 1600;
+    const startTime = performance.now();
+    const startPos = { ...startPosRef.current };
+
+    let animationFrameId;
 
     function step(now) {
-      const elapsed = now - start;
+      const elapsed = now - startTime;
       const progress = Math.min(elapsed / duration, 1);
 
-      const x = startPos.x + (targetPosition.x - startPos.x) * progress;
-      const y = startPos.y + (targetPosition.y - startPos.y) * progress;
-      currentPosRef.current = { x, y };
-      setWalkProgress(progress);
+      // Ease in-out quadratic for natural walking pace
+      const eased = progress < 0.5
+        ? 2 * progress * progress
+        : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+
+      const nextX = startPos.x + (targetPosition.x - startPos.x) * eased;
+      const nextY = startPos.y + (targetPosition.y - startPos.y) * eased;
+
+      setCurrentPos({ x: nextX, y: nextY });
 
       if (progress < 1) {
-        requestAnimationFrame(step);
-      } else if (onWalkComplete) {
-        onWalkComplete();
+        animationFrameId = requestAnimationFrame(step);
+      } else {
+        startPosRef.current = targetPosition;
+        if (onWalkComplete) {
+          onWalkComplete();
+        }
       }
     }
 
-    const raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
+    animationFrameId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(animationFrameId);
   }, [isWalking, targetPosition, reducedMotion, onWalkComplete]);
 
   if (reducedMotion) return null;
 
   return (
     <div
+      className={`mini-me-character ${isWalking ? 'is-walking' : 'is-idle'}`}
       style={{
         position: 'absolute',
-        left: currentPosRef.current.x,
-        top: currentPosRef.current.y,
-        width: '40px',
-        height: '40px',
-        zIndex: 50,
+        left: `${currentPos.x}%`,
+        top: `${currentPos.y}%`,
+        width: '44px',
+        height: '44px',
+        transform: 'translate(-50%, -85%) translateZ(32px)',
+        transformStyle: 'preserve-3d',
+        zIndex: 40,
         pointerEvents: 'none',
-        transform: 'translate(-50%, -50%)',
         willChange: 'left, top',
       }}
+      aria-hidden="true"
     >
+      <div className="mini-me-shadow" />
       <img
-        src="/sprite-minime.svg"
-        alt="Mini-me character"
+        src="/sprite.svg"
+        alt="Nithish Explorer Character"
+        className="mini-me-sprite"
         style={{
           width: '100%',
           height: '100%',
           display: 'block',
-          animation: isWalking ? 'walkCycle 0.4s steps(4) infinite' : 'none',
+          filter: 'drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45))',
         }}
       />
-      {isWalking && targetPosition && (
-        <div
-          className="walking-path"
-          style={{
-            width: `${walkProgress * 100}%`,
-            transition: 'width 1.8s linear',
-          }}
-        />
+      {isWalking && (
+        <div className="mini-me-dust" />
       )}
     </div>
   );

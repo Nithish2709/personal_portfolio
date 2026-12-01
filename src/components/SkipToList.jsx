@@ -1,26 +1,35 @@
 /**
- * SkipToList - plain text menu of all sections for keyboard / screen reader users.
- * Provides a text equivalent for the illustrated city map.
+ * SkipToList - Accessible, rich directory menu of all 8 island locations.
+ * Provides a text alternative for the illustrated treasure map.
  */
-export default function SkipToList({ districts, onNavigate }) {
+export default function SkipToList({ locations, onNavigate }) {
   return (
-    <nav className="skip-list-menu" aria-label="Section menu">
-      <h3>City Districts</h3>
-      <ul>
-        {districts.map((d) => (
-          <li key={d.id}>
-            <a
-              href="#"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate(d.id);
-              }}
+    <div className="skip-list-container">
+      <p className="skip-list-intro">
+        Select an expedition stop to navigate directly to that section of the portfolio:
+      </p>
+      <ul className="skip-list-grid">
+        {locations.map((loc) => (
+          <li key={loc.id} className="skip-list-item">
+            <button
+              type="button"
+              className="skip-list-btn"
+              onClick={() => onNavigate(loc.id)}
             >
-              District {d.number}: {d.name}
-            </a>
+              <span className="skip-loc-badge">
+                {loc.number === 8 ? '✕' : `#${loc.number}`}
+              </span>
+              <div className="skip-loc-info">
+                <span className="skip-loc-name">{loc.name}</span>
+                {loc.subtitle && (
+                  <span className="skip-loc-sub">{loc.subtitle}</span>
+                )}
+              </div>
+              <span className="skip-loc-arrow">&rarr;</span>
+            </button>
           </li>
         ))}
       </ul>
-    </nav>
+    </div>
   );
 }

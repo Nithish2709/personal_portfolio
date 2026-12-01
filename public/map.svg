@@ -1,0 +1,154 @@
+<!-- Animated Treasure Island Map SVG -->
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="parchmentGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f5f5dc" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#e8e0c8" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="oceanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#1d4ed8" stop-opacity="1"/>
+    </linearGradient>
+    <filter id="inkBlob">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feComponentTransfer in="blur" result="coloredBlur">
+        <feFuncR type="linear" slope="0.8" intercept="0.1"/>
+        <feFuncG type="linear" slope="0.7" intercept="0.05"/>
+        <feFuncB type="linear" slope="0.4" intercept="0"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Parchment background -->
+  <rect width="1200" height="800" fill="url(#parchmentGrad)"/>
+
+  <!-- Coffee stains -->
+  <ellipse cx="100" cy="100" rx="40" ry="25" fill="#d4b483" opacity="0.3" filter="url(#inkBlob)"/>
+  <ellipse cx="1100" cy="700" rx="50" ry="30" fill="#d4b483" opacity="0.3" filter="url(#inkBlob)"/>
+  <ellipse cx="600" cy="400" rx="30" ry="20" fill="#d4b483" opacity="0.2" filter="url(#inkBlob)"/>
+
+  <!-- Ocean -->
+  <path id="ocean-bottom" d="M0,200 Q300,150 600,180 Q900,220 1200,250 L1200,800 L0,800 Z" fill="url(#oceanGrad)"/>
+  <path id="ocean-mid" d="M0,200 Q300,160 600,190 Q900,230 1200,260 L1200,250 Q900,220 600,180 Q300,150 0,200 Z" fill="#1d4ed8" opacity="0.3"/>
+
+  <!-- Animated waves -->
+  <path class="wave wave-1" d="M0,320 Q200,340 400,320 T800,320 T1200,320 L1200,250 L0,250 Z" fill="#60a5fa" opacity="0.4"/>
+  <path class="wave wave-2" d="M0,300 Q200,320 400,300 T800,300 T1200,300 L1200,260 L0,260 Z" fill="#3b82f6" opacity="0.3"/>
+
+  <!-- Island landmasses -->
+  <path id="island-1" d="M100,250 L200,200 L350,220 L450,280 L400,350 L300,400 L200,420 L150,380 L120,320 L100,280 Z" fill="#d4a373"/>
+  <path id="island-2" d="M450,280 L550,250 L650,270 L700,320 L680,380 L600,420 L500,400 L420,360 Z" fill="#d4a373"/>
+  <path id="island-3" d="M700,320 L800,300 L900,330 L950,380 L900,450 L800,480 L720,460 Z" fill="#d4a373"/>
+  <path id="island-4" d="M200,420 L250,480 L300,520 L350,580 L400,620 L450,680 L500,720 L550,760 L600,780 L650,750 L700,720 L750,680 L800,650 L850,620 L900,580 L950,550 L1000,520 L1050,480 L1100,450 L1150,420 L1180,390 L1190,350 L1150,320 L1100,300 L1050,330 L1000,360 L950,400 L850,430 L780,440 Z" fill="#d4a373"/>
+
+  <!-- Sandy beaches -->
+  <path d="M100,250 Q150,260 200,250 L200,280 Q150,290 100,280 Z" fill="#f0e68c" opacity="0.7"/>
+  <path d="M600,780 Q650,790 700,780 L700,750 Q650,740 600,750 Z" fill="#f0e68c" opacity="0.7"/>
+  <path d="M1050,520 Q1080,530 1100,520 L1100,500 Q1070,490 1050,500 Z" fill="#f0e68c" opacity="0.7"/>
+
+  <!-- Trees -->
+  <g fill="#22c55e">
+    <circle cx="280" cy="320" r="12"/>
+    <circle cx="300" cy="340" r="12"/>
+    <circle cx="580" cy="310" r="10"/>
+    <circle cx="600" cy="330" r="10"/>
+    <circle cx="830" cy="370" r="14"/>
+    <circle cx="850" cy="390" r="14"/>
+    <circle cx="920" cy="420" r="10"/>
+    <circle cx="230" cy="520" r="10"/>
+    <circle cx="250" cy="540" r="10"/>
+    <circle cx="720" cy="580" r="12"/>
+    <circle cx="740" cy="600" r="12"/>
+  </g>
+  <g fill="#4ade80">
+    <rect x="275" y="332" width="4" height="15" fill="#b89b5c"/>
+    <rect x="575" y="320" width="4" height="12" fill="#b89b5c"/>
+    <rect x="825" y="382" width="4" height="18" fill="#b89b5c"/>
+    <rect x="915" y="430" width="4" height="12" fill="#b89b5c"/>
+    <rect x="225" y="530" width="4" height="12" fill="#b89b5c"/>
+    <rect x="715" y="592" width="4" height="16" fill="#b89b5c"/>
+  </g>
+
+  <!-- Ships at sea (animated) -->
+  <g class="ship ship-1" transform="translate(150, 300)">
+    <path d="M-20,40 L20,40 L0,-60 Z" fill="#5c503f"/>
+    <rect x="-15" y="25" width="30" height="15" fill="#2c2415"/>
+    <path d="M-25,25 L25,25 L0,-10 Z" fill="#fffdf0" opacity="0.8"/>
+  </g>
+  <g class="ship ship-2" transform="translate(950, 180)">
+    <path d="M-15,35 L15,35 L0,-50 Z" fill="#5c503f"/>
+    <rect x="-12" y="20" width="24" height="12" fill="#2c2415"/>
+    <path d="M-20,20 L20,20 L0,-5 Z" fill="#fffdf0" opacity="0.8"/>
+  </g>
+  <g class="ship ship-3" transform="translate(300, 450)">
+    <path d="M-10,30 L10,30 L0,-40 Z" fill="#5c503f"/>
+    <rect x="-8" y="15" width="16" height="10" fill="#2c2415"/>
+    <path d="M-15,15 L15,15 L0,-5 Z" fill="#fffdf0" opacity="0.8"/>
+  </g>
+
+  <!-- Stars -->
+  <g id="stars">
+    <circle cx="100" cy="100" r="1" fill="#ffffff" opacity="0.8"/>
+    <circle cx="250" cy="60" r="1.5" fill="#ffffff" opacity="0.6"/>
+    <circle cx="400" cy="150" r="1" fill="#ffffff" opacity="0.9"/>
+    <circle cx="600" cy="80" r="1.2" fill="#ffffff" opacity="0.7"/>
+    <circle cx="800" cy="120" r="1" fill="#ffffff" opacity="0.5"/>
+    <circle cx="950" cy="50" r="1.5" fill="#ffffff" opacity="0.8"/>
+    <circle cx="1100" cy="200" r="1" fill="#ffffff" opacity="0.6"/>
+    <circle cx="150" cy="180" r="1" fill="#ffffff" opacity="0.4"/>
+    <circle cx="700" cy="160" r="1.2" fill="#ffffff" opacity="0.7"/>
+    <circle cx="1050" cy="100" r="1" fill="#ffffff" opacity="0.5"/>
+  </g>
+
+  <!-- Compass rose -->
+  <g transform="translate(1080, 120)">
+    <circle cx="0" cy="0" r="35" fill="#fffdf0" stroke="#2c2415" strokeWidth="2"/>
+    <circle cx="0" cy="0" r="28" fill="none" stroke="#2c2415" strokeWidth="1"/>
+    <path d="M0,-30 L8,-5 L0,5 L-8,-5 Z" fill="#2c2415"/>
+    <path d="M0,30 L8,5 L0,-5 L-8,5 Z" fill="#2c2415"/>
+    <path d="M30,0 L5,5 L-5,5 L5,-5 Z" fill="#2c2415"/>
+    <path d="M-30,0 L-5,-5 L5,-5 L-5,5 Z" fill="#2c2415"/>
+    <text x="0" y="-45" text-anchor="middle" fill="#2c2415" font-size="14" font-family="'Courier New', monospace" font-weight="700">N</text>
+    <text x="0" y="50" text-anchor="middle" fill="#2c2415" font-size="14" font-family="'Courier New', monospace" font-weight="700">S</text>
+    <text x="45" y="0" text-anchor="middle" fill="#2c2415" font-size="14" font-family="'Courier New', monospace" font-weight="700">E</text>
+    <text x="-45" y="0" text-anchor="middle" fill="#2c2415" font-size="14" font-family="'Courier New', monospace" font-weight="700">W</text>
+  </g>
+
+  <!-- Legend -->
+  <g transform="translate(20, 720)">
+    <rect x="0" y="0" width="180" height="70" fill="#fffdf0" stroke="#2c2415" strokeWidth="2" rx="8"/>
+    <text x="15" y="22" fill="#2c2415" font-size="13" font-family="'Courier New', monospace" font-weight="700">ISLAND LEGEND</text>
+    <circle cx="20" cy="40" r="5" fill="#d4a373"/>
+    <text x="35" y="45" fill="#2c2415" font-size="11" font-family="'Courier New', monospace">Land</text>
+    <circle cx="20" cy="60" r="5" fill="#3b82f6"/>
+    <text x="35" y="65" fill="#2c2415" font-size="11" font-family="'Courier New', monospace">Sea</text>
+    <text x="95" y="45" fill="#2c2415" font-size="11" font-family="'Courier New', monospace">8 locations</text>
+    <text x="95" y="65" fill="#2c2415" font-size="11" font-family="'Courier New', monospace">Click to explore</text>
+  </g>
+
+  <!-- Dashed trail connecting all locations -->
+  <path
+    id="trail"
+    d="M 216 576 Q 300 540 408 496 Q 500 520 600 544 Q 700 500 816 464 Q 720 540 624 624 Q 800 570 984 520 Q 900 600 840 680 Q 950 650 1056 600"
+    fill="none"
+    stroke="#d4a373"
+    strokeWidth="4"
+    strokeDasharray="12,8"
+    opacity="0.8"
+  />
+
+  <!-- Trail start/end markers -->
+  <circle cx="216" cy="576" r="8" fill="#f59e0b"/>
+  <circle cx="1056" cy="600" r="8" fill="#f59e0b"/>
+</svg>

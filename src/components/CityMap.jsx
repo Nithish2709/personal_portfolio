@@ -2,32 +2,31 @@ import { useState, useCallback } from 'react';
 import DistrictMarker from '../components/DistrictMarker';
 import MiniMe from '../components/MiniMe';
 import SkipToList from '../components/SkipToList';
-import BackToMap from '../components/BackToMap';
 import content from '../content/content.json';
 
 /**
  * CityMap - Homepage illustrated as a cyber city treasure map.
  * Clicking a district triggers the mini-me walk animation, then transitions to that district page.
  */
+// District marker positions on the city map (x, y in pixels)
+const DISTRICT_POSITIONS = {
+  about: { x: 180, y: 580 },
+  skills: { x: 320, y: 480 },
+  projects: { x: 480, y: 520 },
+  internship: { x: 680, y: 460 },
+  education: { x: 520, y: 650 },
+  achievements: { x: 820, y: 600 },
+  certifications: { x: 700, y: 720 },
+  contact: { x: 900, y: 680 },
+};
+
 export default function CityMap({ onDistrictSelect, onSkipListToggle, skipListVisible }) {
   const [miniMePosition, setMiniMePosition] = useState({ x: 60, y: 700 });
   const [isWalking, setIsWalking] = useState(false);
   const [targetPosition, setTargetPosition] = useState(null);
 
-  // District marker positions on the city map (x, y in pixels)
-  const districtPositions = {
-    about: { x: 180, y: 580 },
-    skills: { x: 320, y: 480 },
-    projects: { x: 480, y: 520 },
-    internship: { x: 680, y: 460 },
-    education: { x: 520, y: 650 },
-    achievements: { x: 820, y: 600 },
-    certifications: { x: 700, y: 720 },
-    contact: { x: 900, y: 680 },
-  };
-
   const handleDistrictClick = useCallback((districtId) => {
-    const pos = districtPositions[districtId];
+    const pos = DISTRICT_POSITIONS[districtId];
     if (!pos) return;
 
     setIsWalking(true);
