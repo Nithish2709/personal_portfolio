@@ -1,7 +1,8 @@
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 
-// https://vite.dev/config/
+// Static build configuration compatible with GitHub Pages and Netlify
 export default defineConfig({
   plugins: [react()],
-})
+  base: './',
+});

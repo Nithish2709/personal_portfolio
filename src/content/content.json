@@ -1,159 +1,87 @@
 {
   "site": {
-    "title": "Nithish's Island",
-    "tagline": "I turn messy data into decisions, and build AI tools that people actually use.",
-    "name": "Nithish K",
-    "status": "B.Tech AI & Data Science student at Sri Eshwar College of Engineering, Tamil Nadu, India.",
-    "email": "Nithish.k2024aids@sece.ac.in",
-    "github": "${VITE_GITHUB_URL}",
-    "linkedin": "${VITE_LINKEDIN_URL}"
+    "title": "Treasure Island",
+    "subtitle": "Adventure Awaits",
+    "note": "Seek the treasure not just for gold, but for the stories you'll take home, bold.",
+    "legendTitle": "LEGEND",
+    "warning": "BEWARE! Danger lurks for the unprepared."
   },
-  "cgpa": "8.02",
-  "locations": [
-    { "id": "shipwreck-shores", "name": "Shipwreck Shores", "number": 1, "next": "parrot-point", "theme": "sandy", "accent": "#d4a373" },
-    { "id": "parrot-point", "name": "Parrot Point", "number": 2, "next": "jungle-pass", "theme": "parrot", "accent": "#4ade80" },
-    { "id": "jungle-pass", "name": "Jungle Pass", "number": 3, "next": "hidden-waterfall", "theme": "jungle", "accent": "#22c55e" },
-    { "id": "hidden-waterfall", "name": "Hidden Waterfall", "number": 4, "next": "skull-rock", "theme": "waterfall", "accent": "#06b6d4" },
-    { "id": "skull-rock", "name": "Skull Rock", "number": 5, "next": "pirates-lookout", "theme": "skull", "accent": "#71717a" },
-    { "id": "pirates-lookout", "name": "Pirate's Lookout", "number": 6, "next": "cave-of-whirlpool", "theme": "navy", "accent": "#fbbf24" },
-    { "id": "cave-of-whirlpool", "name": "Cave of Whispers", "number": 7, "next": "treasure-cove", "theme": "cave", "accent": "#a855f7" },
-    { "id": "treasure-cove", "name": "Treasure Cove", "number": 8, "next": null, "theme": "treasure", "accent": "#f59e0b" }
-  ],
-  "shipwreck-shores": {
-    "title": "Shipwreck Shores",
-    "subtitle": "About Me",
-    "bio": "I'm Nithish K, a B.Tech AI & Data Science student who enjoys building things that learn from data. I like taking a messy problem, cleaning the data, testing a model, and turning the result into something a person can use. I've built NLP, computer vision, and analytics projects, and I keep learning through competitive programming and hands-on internships.",
-    "status": "B.Tech AI & Data Science",
-    "college": "Sri Eshwar College of Engineering",
-    "location": "Tamil Nadu, India",
-    "contact": "Email, GitHub, LinkedIn"
+  "referenceSize": {
+    "width": 640,
+    "height": 330
   },
-  "parrot-point": {
-    "title": "Parrot Point",
-    "subtitle": "Skills",
-    "intro": "My tools of the trade, grouped by domain — no percentage bars, just the skills I use.",
-    "groups": [
-      { "title": "Languages", "items": ["Python", "Java", "SQL", "JavaScript", "DSA"] },
-      { "title": "Data Engineering", "items": ["data cleaning", "data validation", "ETL workflow design", "medallion layers"] },
-      { "title": "Databases", "items": ["MongoDB", "PostgreSQL"] },
-      { "title": "Data & Visualization", "items": ["Pandas", "NumPy", "Matplotlib", "Plotly", "Streamlit"] },
-      { "title": "Machine Learning & Deep Learning", "items": ["scikit-learn", "PyTorch", "YOLOv8", "CNNs", "time series forecasting"] },
-      { "title": "LLMs & GenAI", "items": ["RAG", "LangChain", "LangGraph", "MCP", "Hugging Face Transformers", "ChromaDB"] },
-      { "title": "Web & Backend", "items": ["Flask", "OpenCV", "REST APIs", "React.js", "Node.js", "Express.js"] },
-      { "title": "Tools", "items": ["Git", "GitHub", "Jupyter Notebook", "Postman"] }
-    ]
-  },
-  "jungle-pass": {
-    "title": "Jungle Pass",
-    "subtitle": "Projects",
-    "intro": "Four projects I've built — each solving a real problem.",
-    "projects": [
-      {
-        "id": "schemeorchestra",
-        "title": "SchemeOrchestra",
-        "problem": "Students find it hard to know which government schemes they qualify for.",
-        "built": "A Telegram bot that uses Google Gemini and ChromaDB (RAG) to answer eligibility questions from source documents, and builds a learner profile for each student. Added voice input and output with Whisper and gTTS, plus YouTube video recommendations for spoken and video explanations.",
-        "tags": ["Python", "Gemini", "ChromaDB", "RAG", "Whisper", "gTTS"],
-        "links": [{ "label": "GitHub", "url": "${VITE_GITHUB_URL}/schemeorchestra" }]
-      },
-      {
-        "id": "medical-image-anomaly",
-        "title": "Medical Image Anomaly Detector",
-        "problem": "Spotting anomalies in medical scans is slow when done by hand.",
-        "built": "A YOLOv8 model trained in PyTorch to detect anomalies across X-ray, MRI, and CT scans. Deployed as a real-time Flask web app with OpenCV that runs inference and displays annotated scans.",
-        "result": "Over 91% accuracy on a held-out test set.",
-        "tags": ["PyTorch", "YOLOv8", "OpenCV", "Flask"],
-        "links": [{ "label": "GitHub", "url": "${VITE_GITHUB_URL}/medical-image-anomaly" }]
-      },
-      {
-        "id": "data-analysis-agent",
-        "title": "Data Analysis Agent",
-        "problem": "Checking raw CSV files and building reports is repetitive.",
-        "built": "A multi-agent pipeline using Google ADK and MCP that takes raw CSV files through automated validation, statistical analysis, and report generation.",
-        "result": "Visual reports generated with Pandas, NumPy, and Matplotlib, replacing manual data checks and chart preparation.",
-        "tags": ["Google ADK", "MCP", "Pandas", "NumPy", "Matplotlib"],
-        "links": [{ "label": "GitHub", "url": "${VITE_GITHUB_URL}/data-analysis-agent" }]
-      },
-      {
-        "id": "sales-analytics-dashboard",
-        "title": "Sales Analytics Dashboard",
-        "problem": "Sales trends, forecasts, and anomalies are hard to read in raw data.",
-        "built": "A four-page interactive Streamlit dashboard covering sales trends, forecasts, anomaly detection, and product demand segments.",
-        "tags": ["Streamlit", "Plotly", "Pandas"],
-        "links": [{ "label": "Live App", "url": "https://nithish-sales-dashboard.streamlit.app" }]
-      }
-    ]
-  },
-  "hidden-waterfall": {
-    "title": "Hidden Waterfall",
-    "subtitle": "Internships",
-    "intro": "My internship experiences.",
-    "internships": [
-      {
-        "company": "XYlofy AI",
-        "role": "AI & Data Science Intern",
-        "period": "June to July 2026",
-        "bullets": [
-          "Built an interactive Streamlit dashboard with four pages covering sales trends, forecasts, anomaly detection, and product demand segments.",
-          "Deployed the dashboard on Streamlit Community Cloud.",
-          "Gained hands-on experience with Streamlit, Plotly, Pandas, data visualization, and dashboard deployment."
-        ],
-        "dashboardLink": "https://nithish-sales-dashboard.streamlit.app"
-      },
-      {
-        "company": "Better Tomorrow",
-        "role": "MERN Stack Intern",
-        "period": "Not specified",
-        "bullets": [
-          "Developed end-to-end web applications during a MERN Stack internship using MongoDB, Express.js, React.js, and Node.js.",
-          "Built responsive UIs, implemented RESTful APIs, and integrated authentication and database connectivity.",
-          "Gained hands-on experience in development, testing, debugging, and deployment."
-        ],
-        "techStack": "MongoDB, Express.js, React.js, Node.js, JavaScript, HTML, CSS, Git, GitHub.",
-        "dashboardLink": null
-      }
-    ]
-  },
-  "skull-rock": {
-    "title": "Skull Rock",
-    "subtitle": "Achievements",
-    "intro": "Competitive programming and rankings.",
-    "stats": [
-      { "title": "2nd Position in Class", "number": "2nd", "label": "Position", "subtitle": "LeetCode outstanding performance", "awardedBy": "Sri Eshwar College of Engineering", "period": "AY 2026–27" },
-      { "title": "LeetCode", "number": "600+", "label": "Problems Solved", "subtitle": "Max contest rating 1600+", "url": "${VITE_GITHUB_URL}" },
-      { "title": "Skillrack", "number": "1100+", "label": "Problems Solved", "subtitle": "13 certificates, 312 bronze badges", "url": "https://skillrack.com/user/nithish" },
-      { "title": "CodeChef", "number": "100+", "label": "Problems Solved", "subtitle": "Global rank 143612", "url": "https://www.codechef.com/users/nithish" }
-    ]
-  },
-  "pirates-lookout": {
-    "title": "Pirate's Lookout",
-    "subtitle": "Education",
-    "intro": "My academic journey, from school to college.",
-    "items": [
-      { "degree": "B.Tech in AI & Data Science", "institution": "Sri Eshwar College of Engineering", "period": "2024 to 2028", "cgpa": "8.02", "note": "Currently studying AI & Data Science." },
-      { "degree": "HSC", "institution": "Government Higher Secondary School", "period": "2023 to 2024", "score": "83.17%", "note": "Higher Secondary Certificate." },
-      { "degree": "SSLC", "institution": "Government High School", "period": "2021 to 2022", "score": "78.80%", "note": "Secondary School Leaving Certificate." }
-    ]
-  },
-  "cave-of-whirlpool": {
-    "title": "Cave of Whispers",
-    "subtitle": "Certifications",
-    "intro": "Courses and certificates with issuer and year.",
-    "certs": [
-      { "title": "Introduction to Generative AI", "issuer": "IBM SkillsBuild", "year": "2025" },
-      { "title": "Java Programming", "issuer": "NPTEL", "year": "2025" },
-      { "title": "Design Thinking", "issuer": "NPTEL", "year": "2025" },
-      { "title": "Mastering Data Structures using C and C++", "issuer": "Udemy", "year": "2025" },
-      { "title": "Python: Introduction to Data Science and Machine Learning A to Z", "issuer": "Udemy", "year": "2025" },
-      { "title": "SQL for Beginners", "issuer": "Udemy", "year": "2025" }
-    ]
-  },
-  "treasure-cove": {
-    "title": "Treasure Cove",
-    "subtitle": "Contact & Resume",
-    "resumeUrl": "/assets/resume.pdf",
-    "email": "Nithish.k2024aids@sece.ac.in",
-    "github": "${VITE_GITHUB_URL}",
-    "linkedin": "${VITE_LINKEDIN_URL}"
-  }
+  "markers": [
+    {
+      "id": 1,
+      "name": "Shipwreck Shores",
+      "route": "/about",
+      "refX": 200,
+      "refY": 108,
+      "sectionTitle": "About Me",
+      "summary": "Placeholder section content for Shipwreck Shores (/about)."
+    },
+    {
+      "id": 2,
+      "name": "Parrot Point",
+      "route": "/skills",
+      "refX": 372,
+      "refY": 44,
+      "sectionTitle": "Skills & Stack",
+      "summary": "Placeholder section content for Parrot Point (/skills)."
+    },
+    {
+      "id": 3,
+      "name": "Jungle Pass",
+      "route": "/projects",
+      "refX": 402,
+      "refY": 124,
+      "sectionTitle": "Projects",
+      "summary": "Placeholder section content for Jungle Pass (/projects)."
+    },
+    {
+      "id": 4,
+      "name": "Hidden Waterfall",
+      "route": "/internship",
+      "refX": 358,
+      "refY": 160,
+      "sectionTitle": "Internships & Experience",
+      "summary": "Placeholder section content for Hidden Waterfall (/internship)."
+    },
+    {
+      "id": 5,
+      "name": "Skull Rock",
+      "route": "/achievements",
+      "refX": 470,
+      "refY": 175,
+      "sectionTitle": "Achievements",
+      "summary": "Placeholder section content for Skull Rock (/achievements)."
+    },
+    {
+      "id": 6,
+      "name": "Pirate's Lookout",
+      "route": "/education",
+      "refX": 213,
+      "refY": 236,
+      "sectionTitle": "Education",
+      "summary": "Placeholder section content for Pirate's Lookout (/education)."
+    },
+    {
+      "id": 7,
+      "name": "Cave of Whirlpool",
+      "route": "/certifications",
+      "refX": 282,
+      "refY": 244,
+      "sectionTitle": "Certifications",
+      "summary": "Placeholder section content for Cave of Whirlpool (/certifications)."
+    },
+    {
+      "id": 8,
+      "name": "Treasure Cove",
+      "route": "/contact",
+      "refX": 480,
+      "refY": 285,
+      "sectionTitle": "Contact",
+      "summary": "Placeholder section content for Treasure Cove (/contact)."
+    }
+  ]
 }
