@@ -10,6 +10,57 @@
     "width": 640,
     "height": 330
   },
+  "navigation": {
+    "backToMap": "Back to Map",
+    "backToTheMap": "Back to the Map",
+    "nextPrefix": "Next:"
+  },
+  "links": {
+    "email": {
+      "envKey": "VITE_EMAIL",
+      "fallback": "Nithish.k2024aids@sece.ac.in"
+    },
+    "github": {
+      "envKey": "VITE_GITHUB_URL",
+      "fallback": "TODO"
+    },
+    "linkedin": {
+      "envKey": "VITE_LINKEDIN_URL",
+      "fallback": "TODO"
+    },
+    "schemeOrchestraRepo": {
+      "envKey": "VITE_PROJECT_SCHEME_ORCHESTRA_URL",
+      "fallback": "TODO"
+    },
+    "medicalAnomalyRepo": {
+      "envKey": "VITE_PROJECT_MEDICAL_ANOMALY_URL",
+      "fallback": "TODO"
+    },
+    "dataAgentRepo": {
+      "envKey": "VITE_PROJECT_DATA_AGENT_URL",
+      "fallback": "TODO"
+    },
+    "salesDashboardLive": {
+      "envKey": "VITE_SALES_DASHBOARD_LIVE_URL",
+      "fallback": "TODO"
+    },
+    "leetcode": {
+      "envKey": "VITE_LEETCODE_URL",
+      "fallback": "TODO"
+    },
+    "skillrack": {
+      "envKey": "VITE_SKILLRACK_URL",
+      "fallback": "TODO"
+    },
+    "codechef": {
+      "envKey": "VITE_CODECHEF_URL",
+      "fallback": "TODO"
+    },
+    "resume": {
+      "envKey": "VITE_RESUME_URL",
+      "fallback": "/assets/resume.pdf"
+    }
+  },
   "markers": [
     {
       "id": 1,
@@ -27,7 +78,7 @@
       "refX": 372,
       "refY": 44,
       "sectionTitle": "Skills & Stack",
-      "summary": "Placeholder section content for Parrot Point (/skills)."
+      "summary": "The tools I reach for when the data gets messy."
     },
     {
       "id": 3,
@@ -36,7 +87,7 @@
       "refX": 402,
       "refY": 124,
       "sectionTitle": "Projects",
-      "summary": "Placeholder section content for Jungle Pass (/projects)."
+      "summary": "Four projects, from a government scheme bot to a sales dashboard."
     },
     {
       "id": 4,
@@ -45,7 +96,7 @@
       "refX": 358,
       "refY": 160,
       "sectionTitle": "Internships & Experience",
-      "summary": "Placeholder section content for Hidden Waterfall (/internship)."
+      "summary": "Where the dashboards went live."
     },
     {
       "id": 5,
@@ -54,7 +105,7 @@
       "refX": 470,
       "refY": 175,
       "sectionTitle": "Achievements",
-      "summary": "Placeholder section content for Skull Rock (/achievements)."
+      "summary": "Proof that practice pays off."
     },
     {
       "id": 6,
@@ -63,7 +114,7 @@
       "refX": 213,
       "refY": 236,
       "sectionTitle": "Education",
-      "summary": "Placeholder section content for Pirate's Lookout (/education)."
+      "summary": "Where the foundation was built."
     },
     {
       "id": 7,
@@ -72,7 +123,7 @@
       "refX": 282,
       "refY": 244,
       "sectionTitle": "Certifications",
-      "summary": "Placeholder section content for Cave of Whirlpool (/certifications)."
+      "summary": "Courses I finished along the way."
     },
     {
       "id": 8,
@@ -81,7 +132,277 @@
       "refX": 480,
       "refY": 285,
       "sectionTitle": "Contact",
-      "summary": "Placeholder section content for Treasure Cove (/contact)."
+      "summary": "X marks the spot. Let's talk."
     }
-  ]
+  ],
+  "about": {
+    "number": 1,
+    "title": "Shipwreck Shores",
+    "subtitle": "Where the voyage begins.",
+    "theme": "shipwreck",
+    "intro": "AI and Data Science undergraduate building practical machine learning systems, LLM pipelines, and interactive analytics dashboards.",
+    "highlights": [
+      "Focused on end-to-end data engineering, computer vision, and retrieval-augmented generation.",
+      "Experienced in shipping real-time inference tools and cloud-deployed analytics apps.",
+      "Follow the island trail to inspect skills, projects, internship work, and achievements."
+    ],
+    "next": {
+      "label": "Parrot Point",
+      "route": "/skills"
+    }
+  },
+  "skills": {
+    "number": 2,
+    "title": "Parrot Point",
+    "subtitle": "The tools I reach for when the data gets messy.",
+    "theme": "skills",
+    "groups": [
+      {
+        "name": "Languages",
+        "items": ["Python", "Java", "SQL", "JavaScript", "DSA"]
+      },
+      {
+        "name": "Data Engineering",
+        "items": ["Data cleaning", "data validation", "ETL workflow design", "medallion layers"]
+      },
+      {
+        "name": "Databases",
+        "items": ["MongoDB", "PostgreSQL"]
+      },
+      {
+        "name": "Data and Visualization",
+        "items": ["Pandas", "NumPy", "Matplotlib", "Plotly", "Streamlit"]
+      },
+      {
+        "name": "Machine Learning and Deep Learning",
+        "items": ["scikit-learn", "PyTorch", "YOLOv8", "CNNs", "time series forecasting"]
+      },
+      {
+        "name": "LLMs and GenAI",
+        "items": ["RAG", "LangChain", "LangGraph", "MCP", "Hugging Face Transformers", "ChromaDB"]
+      },
+      {
+        "name": "Web and Backend",
+        "items": ["Flask", "OpenCV", "REST APIs", "React.js", "Node.js", "Express.js"]
+      },
+      {
+        "name": "Tools",
+        "items": ["Git", "GitHub", "Jupyter Notebook", "Postman"]
+      }
+    ],
+    "next": {
+      "label": "Jungle Pass",
+      "route": "/projects"
+    }
+  },
+  "projects": {
+    "number": 3,
+    "title": "Jungle Pass",
+    "subtitle": "Four projects, from a government scheme bot to a sales dashboard.",
+    "theme": "projects",
+    "labels": {
+      "problem": "The problem",
+      "built": "What I built",
+      "result": "Result"
+    },
+    "items": [
+      {
+        "id": "scheme-orchestra",
+        "name": "SchemeOrchestra",
+        "problem": "Students find it hard to know which government schemes they qualify for.",
+        "built": "A Telegram bot that uses Google Gemini and ChromaDB (RAG) to answer eligibility questions from source documents, and builds a learner profile for each student. Added voice input and output with Whisper and gTTS, plus YouTube video recommendations.",
+        "tags": ["Python", "Gemini", "ChromaDB", "RAG", "Whisper", "gTTS"],
+        "linkLabel": "GitHub",
+        "linkKey": "schemeOrchestraRepo"
+      },
+      {
+        "id": "medical-anomaly",
+        "name": "Medical Image Anomaly Detector",
+        "problem": "Spotting anomalies in medical scans is slow when done by hand.",
+        "built": "A YOLOv8 model trained in PyTorch to detect anomalies across X-ray, MRI, and CT scans. Deployed as a real-time Flask web app with OpenCV that runs inference and displays annotated scans.",
+        "result": "Over 91% accuracy on a held-out test set.",
+        "tags": ["PyTorch", "YOLOv8", "OpenCV", "Flask"],
+        "linkLabel": "GitHub",
+        "linkKey": "medicalAnomalyRepo"
+      },
+      {
+        "id": "data-analysis-agent",
+        "name": "Data Analysis Agent",
+        "problem": "Checking raw CSV files and building reports is repetitive.",
+        "built": "A multi-agent pipeline using Google ADK and MCP that takes raw CSV files through automated validation, statistical analysis, and report generation.",
+        "result": "Visual reports generated with Pandas, NumPy, and Matplotlib, replacing manual data checks and chart preparation.",
+        "tags": ["Google ADK", "MCP", "Pandas", "NumPy", "Matplotlib"],
+        "linkLabel": "GitHub",
+        "linkKey": "dataAgentRepo"
+      },
+      {
+        "id": "sales-dashboard",
+        "name": "Sales Analytics Dashboard",
+        "problem": "Sales trends, forecasts, and anomalies are hard to read in raw data.",
+        "built": "A four-page interactive Streamlit dashboard covering sales trends, forecasts, anomaly detection, and product demand segments.",
+        "tags": ["Streamlit", "Plotly", "Pandas"],
+        "linkLabel": "Live app",
+        "linkKey": "salesDashboardLive"
+      }
+    ],
+    "next": {
+      "label": "Hidden Waterfall",
+      "route": "/internship"
+    }
+  },
+  "internship": {
+    "number": 4,
+    "title": "Hidden Waterfall",
+    "subtitle": "Where the dashboards went live.",
+    "theme": "internship",
+    "role": "AI and Data Science Intern",
+    "company": "XYlofy AI",
+    "duration": "June to July 2026",
+    "highlights": [
+      "Built an interactive Streamlit dashboard with four pages covering sales trends, forecasts, anomaly detection, and product demand segments.",
+      "Deployed the dashboard on Streamlit Community Cloud.",
+      "Gained hands-on experience with Streamlit, Plotly, Pandas, data visualization, and dashboard deployment."
+    ],
+    "ctaLabel": "View the live dashboard",
+    "ctaLinkKey": "salesDashboardLive",
+    "next": {
+      "label": "Skull Rock",
+      "route": "/achievements"
+    }
+  },
+  "achievements": {
+    "number": 5,
+    "title": "Skull Rock",
+    "subtitle": "Proof that practice pays off.",
+    "theme": "achievements",
+    "cards": [
+      {
+        "id": "class-ranking",
+        "headline": "2nd",
+        "title": "Class ranking",
+        "detail": "Secured 2nd position in class for outstanding performance on LeetCode, awarded by Sri Eshwar College of Engineering (AY 2026 to 2027)."
+      },
+      {
+        "id": "leetcode",
+        "headline": "690+",
+        "title": "LeetCode",
+        "detail": "690+ problems solved, max contest rating 1600+.",
+        "linkLabel": "View profile",
+        "linkKey": "leetcode"
+      },
+      {
+        "id": "skillrack",
+        "headline": "1100+",
+        "title": "Skillrack",
+        "detail": "1100+ problems solved, 13 certificates, 312 bronze badges.",
+        "linkLabel": "View profile",
+        "linkKey": "skillrack"
+      },
+      {
+        "id": "codechef",
+        "headline": "143612",
+        "title": "CodeChef",
+        "detail": "100+ problems solved, global rank 143612.",
+        "linkLabel": "View profile",
+        "linkKey": "codechef"
+      }
+    ],
+    "next": {
+      "label": "Pirate's Lookout",
+      "route": "/education"
+    }
+  },
+  "education": {
+    "number": 6,
+    "title": "Pirate's Lookout",
+    "subtitle": "Where the foundation was built.",
+    "theme": "education",
+    "timeline": [
+      {
+        "degree": "B.Tech in AI and Data Science",
+        "institution": "Sri Eshwar College of Engineering",
+        "years": "2024 to 2028",
+        "score": "CGPA 8.02"
+      },
+      {
+        "degree": "HSC",
+        "institution": "Government Higher Secondary School",
+        "years": "2023 to 2024",
+        "score": "83.17%"
+      },
+      {
+        "degree": "SSLC",
+        "institution": "Government High School",
+        "years": "2021 to 2022",
+        "score": "78.80%"
+      }
+    ],
+    "next": {
+      "label": "Cave of Whirlpool",
+      "route": "/certifications"
+    }
+  },
+  "certifications": {
+    "number": 7,
+    "title": "Cave of Whirlpool",
+    "subtitle": "Courses I finished along the way.",
+    "theme": "certifications",
+    "items": [
+      {
+        "name": "Introduction to Generative AI",
+        "issuer": "IBM SkillsBuild",
+        "year": "2025",
+        "confirmed": true
+      },
+      {
+        "name": "Java Programming",
+        "issuer": "NPTEL",
+        "year": "2025",
+        "confirmed": true
+      },
+      {
+        "name": "Mastering Data Structures using C and C++",
+        "issuer": "Udemy",
+        "year": "2025",
+        "confirmed": true
+      },
+      {
+        "name": "Python: Introduction to Data Science and Machine Learning A to Z",
+        "issuer": "Udemy",
+        "year": "2025",
+        "confirmed": true
+      },
+      {
+        "name": "SQL for Beginners",
+        "issuer": "Udemy",
+        "year": "2025",
+        "confirmed": true
+      },
+      {
+        "name": "Design Thinking",
+        "issuer": "NPTEL",
+        "year": "2025",
+        "confirmed": false
+      }
+    ],
+    "next": {
+      "label": "Treasure Cove",
+      "route": "/contact"
+    }
+  },
+  "contact": {
+    "number": 8,
+    "title": "Treasure Cove",
+    "subtitle": "X marks the spot. Let's talk.",
+    "theme": "contact",
+    "emailLabel": "Email",
+    "emailLinkKey": "email",
+    "githubLabel": "GitHub",
+    "githubLinkKey": "github",
+    "linkedinLabel": "LinkedIn",
+    "linkedinLinkKey": "linkedin",
+    "resumeLabel": "Download Resume",
+    "resumeComingSoon": "Resume coming soon",
+    "resumeLinkKey": "resume"
+  }
 }

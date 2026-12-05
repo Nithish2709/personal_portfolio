@@ -14,7 +14,7 @@ import Ships from '../components/Ships';
 /**
  * Homepage containing the hand-painted 3D Treasure Island map and 2D HTML overlays.
  */
-export default function Home() {
+export default function Home({ onNavigate }) {
   const [selectedMarker, setSelectedMarker] = useState(null);
 
   return (
@@ -76,6 +76,15 @@ export default function Home() {
             {selectedMarker.id}. {selectedMarker.name}
           </strong>
           <span className="selection-pill__route">Route: {selectedMarker.route}</span>
+          {onNavigate && (
+            <button
+              type="button"
+              className="selection-pill__enter"
+              onClick={() => onNavigate(selectedMarker.route)}
+            >
+              Visit <span aria-hidden="true">→</span>
+            </button>
+          )}
         </aside>
       )}
     </main>

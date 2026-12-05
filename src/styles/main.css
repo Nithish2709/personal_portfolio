@@ -20,10 +20,11 @@ html,
 body,
 #root {
   width: 100%;
-  height: 100%;
+  min-height: 100%;
   margin: 0;
   padding: 0;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   background-color: var(--parchment);
   color: var(--ink-brown);
   font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
@@ -32,7 +33,8 @@ body,
 .map-page {
   position: relative;
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  overflow: hidden;
 }
 
 .map-canvas-wrap {
@@ -467,6 +469,25 @@ body,
   color: var(--forest-green);
 }
 
+.selection-pill__enter {
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1.5px solid var(--ink-brown);
+  background-color: #c9a13b;
+  color: var(--ink-brown);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.selection-pill__enter:hover,
+.selection-pill__enter:focus-visible {
+  background-color: #ddb54f;
+  outline: 2px solid var(--ink-brown);
+  outline-offset: 1px;
+}
+
 /* =========================================================
    Responsive layout (< 1024px)
    ========================================================= */
@@ -547,5 +568,502 @@ body,
   .selection-pill {
     bottom: 58px;
     font-size: 0.8rem;
+  }
+}
+
+
+/* =========================================================
+   Section Pages — Shared Layout, Parchment Panel & Themes
+   ========================================================= */
+.section-page {
+  --accent: #2f5d3a;
+  --bg-top: #1c3d2c;
+  --bg-mid: #2c5940;
+  --bg-bottom: #13281d;
+
+  position: relative;
+  min-height: 100vh;
+  padding: 24px 20px 44px;
+  background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+  color: var(--ink-brown);
+}
+
+/* Per-location background & accent themes */
+.theme-shipwreck {
+  --accent: #2d6b7a;
+  --bg-top: #1e4b57;
+  --bg-mid: #2f6c78;
+  --bg-bottom: #17343c;
+}
+
+.theme-skills {
+  /* Parrot Point: accent green, lush jungle background */
+  --accent: #2f6e3e;
+  --bg-top: #1c4427;
+  --bg-mid: #2d6138;
+  --bg-bottom: #14301b;
+}
+
+.theme-projects {
+  /* Jungle Pass: accent amber, dense jungle background */
+  --accent: #b06c14;
+  --bg-top: #173521;
+  --bg-mid: #254c2e;
+  --bg-bottom: #102416;
+}
+
+.theme-internship {
+  /* Hidden Waterfall: accent sky blue, waterfall and mist background */
+  --accent: #1a76a3;
+  --bg-top: #265c73;
+  --bg-mid: #478ca3;
+  --bg-bottom: #1d4456;
+}
+
+.theme-achievements {
+  /* Skull Rock: accent red-gold, dark rocky background */
+  --accent: #a62c1e;
+  --bg-top: #2a2420;
+  --bg-mid: #3c332c;
+  --bg-bottom: #1a1512;
+}
+
+.theme-education {
+  /* Pirate's Lookout: accent warm brown, watchtower background */
+  --accent: #7a461f;
+  --bg-top: #3e2b1c;
+  --bg-mid: #5b402a;
+  --bg-bottom: #271a10;
+}
+
+.theme-certifications {
+  /* Cave of Whirlpool: accent deep teal, cave background */
+  --accent: #185c68;
+  --bg-top: #112429;
+  --bg-mid: #1a3a42;
+  --bg-bottom: #0b181c;
+}
+
+.theme-contact {
+  /* Treasure Cove: accent gold, sandy shore background */
+  --accent: #9c7214;
+  --bg-top: #8f7245;
+  --bg-mid: #b6945b;
+  --bg-bottom: #5f4c2e;
+}
+
+.section-page__backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 245, 214, 0.08) 0%,
+    rgba(20, 14, 9, 0.42) 100%
+  );
+}
+
+.section-page__container {
+  position: relative;
+  z-index: 2;
+  max-width: 960px;
+  margin: 0 auto;
+  animation: pageFadeIn 0.25s ease-out;
+}
+
+.section-page.reduced-motion .section-page__container {
+  animation: none;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.section-page__top {
+  margin-bottom: 16px;
+}
+
+.section-page__footer {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Back to Map button */
+.back-to-map {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 16px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #f5e5bd 0%, #dfc084 100%);
+  border: 2px solid var(--ink-brown);
+  box-shadow: 0 3px 10px rgba(24, 16, 10, 0.35);
+  color: var(--ink-brown);
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.back-to-map:hover,
+.back-to-map:focus-visible {
+  transform: translateY(-1px);
+  background: linear-gradient(180deg, #faeed0 0%, #e7cc94 100%);
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Main Parchment Panel */
+.parchment-panel {
+  padding: 28px 26px;
+  border-radius: 8px;
+  background: linear-gradient(170deg, #f3e4be 0%, #e4cc96 55%, #d6b676 100%);
+  border: 3px solid var(--ink-brown);
+  box-shadow:
+    inset 0 0 28px rgba(122, 82, 38, 0.22),
+    0 14px 36px rgba(16, 11, 7, 0.48);
+}
+
+.parchment-panel__header {
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid rgba(59, 42, 26, 0.35);
+}
+
+.parchment-panel__title {
+  margin: 0;
+  font-size: clamp(1.55rem, 3.2vw, 2.2rem);
+  line-height: 1.15;
+  color: var(--ink-brown);
+}
+
+.parchment-panel__subtitle {
+  margin: 8px 0 0;
+  font-size: clamp(0.98rem, 1.8vw, 1.15rem);
+  font-weight: 700;
+  font-style: italic;
+  color: var(--accent);
+}
+
+/* Shared Cards & Uniform Tags */
+.section-card {
+  padding: 18px 18px;
+  border-radius: 6px;
+  background-color: rgba(251, 242, 217, 0.72);
+  border: 1.8px solid rgba(59, 42, 26, 0.55);
+  box-shadow: 0 3px 10px rgba(59, 42, 26, 0.12);
+}
+
+.section-card__title {
+  margin: 0 0 10px;
+  font-size: 1.12rem;
+  color: var(--ink-brown);
+}
+
+.section-list {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  line-height: 1.55;
+}
+
+.section-list li + li {
+  margin-top: 6px;
+}
+
+.about-intro {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.58;
+}
+
+.tag-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background-color: #f6ead0;
+  border: 1.5px solid var(--ink-brown);
+  color: var(--ink-brown);
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Action Buttons inside cards */
+.parchment-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 5px;
+  border: 2px solid var(--ink-brown);
+  background-color: var(--accent);
+  color: #fff9eb;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.parchment-btn:hover:not(:disabled),
+.parchment-btn:focus-visible:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.parchment-btn.is-disabled,
+.parchment-btn:disabled {
+  background-color: #c5b493;
+  border-color: rgba(59, 42, 26, 0.45);
+  color: rgba(59, 42, 26, 0.72);
+  cursor: not-allowed;
+}
+
+/* Grids per section */
+.skills-grid,
+.projects-grid,
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.project-card__line,
+.project-card__result {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.project-card__result {
+  color: var(--accent);
+}
+
+.project-card__actions {
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.internship-card__company {
+  margin: 0 0 10px;
+  font-size: 0.98rem;
+  color: var(--accent);
+}
+
+.internship-card__actions {
+  margin-top: 16px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-card__headline {
+  font-size: clamp(1.85rem, 3.6vw, 2.45rem);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--accent);
+}
+
+.stat-card__detail {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.stat-card__actions {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+/* Education Timeline */
+.timeline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 18px;
+  border-left: 3px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -27px;
+  top: 22px;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background-color: var(--accent);
+  border: 2.5px solid #f7eed6;
+}
+
+.timeline-item__years {
+  display: inline-block;
+  margin-bottom: 4px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.timeline-item__school,
+.timeline-item__score {
+  margin: 4px 0 0;
+  font-size: 0.95rem;
+}
+
+.timeline-item__score {
+  font-weight: 700;
+}
+
+/* Certifications list */
+.cert-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cert-item__name {
+  margin-bottom: 6px;
+  font-size: 1.02rem;
+}
+
+.cert-item__meta {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Contact page */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.contact-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* CaveGate bottom navigation */
+.cave-gate-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.cave-gate {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 20px 8px 12px;
+  border-radius: 999px 999px 10px 10px;
+  background: linear-gradient(180deg, #4b3d30 0%, #2c2219 100%);
+  border: 2.5px solid var(--ink-brown);
+  box-shadow: 0 6px 18px rgba(15, 10, 6, 0.45);
+  color: #f6e7c4;
+  font-weight: 700;
+  font-size: 0.96rem;
+  text-decoration: none;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.cave-gate__arch {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 30px;
+  height: 32px;
+  border-radius: 16px 16px 3px 3px;
+  background-color: #7c674f;
+  border: 1.5px solid #241a12;
+  padding-top: 5px;
+}
+
+.cave-gate__inner {
+  width: 18px;
+  height: 23px;
+  border-radius: 10px 10px 2px 2px;
+  background-color: #140d07;
+}
+
+.cave-gate:hover,
+.cave-gate:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Responsive stacking from 375px wide */
+@media (max-width: 720px) {
+  .section-page {
+    padding: 16px 12px 32px;
+  }
+
+  .parchment-panel {
+    padding: 20px 15px;
+  }
+
+  .skills-grid,
+  .projects-grid,
+  .achievements-grid,
+  .cert-list,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cave-gate {
+    width: 100%;
+    justify-content: center;
   }
 }
