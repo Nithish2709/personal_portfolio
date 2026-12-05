@@ -2,9 +2,12 @@ import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { getTerrainHeightAtRef, refToWorld } from '../utils/islandTerrain';
-import { getInkNoiseTexture, getToonGradientTexture } from '../utils/paintedTextures';
+import { getToonGradientTexture } from '../utils/paintedTextures';
 import usePrefersReducedMotion from '../utils/usePrefersReducedMotion';
 import InkToonMesh from './InkToonMesh';
+import CaveOfWhirlpool from './landmarks/CaveOfWhirlpool';
+import SkullRock from './landmarks/SkullRock';
+import TreasureCove from './landmarks/TreasureCove';
 
 function worldPos(refX, refY, offset = 0) {
   const { x, z } = refToWorld(refX, refY);
@@ -124,14 +127,12 @@ function createWhirlpoolTexture() {
 export default function Landmarks() {
   const reducedMotion = usePrefersReducedMotion();
   const toonGradient = useMemo(() => getToonGradientTexture(), []);
-  const noiseMap = useMemo(() => getInkNoiseTexture(), []);
 
   const flagGeoRef = useRef();
   const flagTex = useMemo(() => createPirateFlagTexture(), []);
   const waterfallTex = useMemo(() => createWaterfallTexture(), []);
   const whirlpoolTex = useMemo(() => createWhirlpoolTexture(), []);
 
-  const whirlpoolRef = useRef();
   const splashRingRef = useRef();
   const parrotHeadRef = useRef();
 
@@ -193,12 +194,7 @@ export default function Landmarks() {
       splashRingRef.current.scale.set(pulse, pulse, 1);
     }
 
-    // 3. Cave of Whirlpool faint entrance swirl
-    if (whirlpoolRef.current) {
-      whirlpoolRef.current.rotation.z = -t * 0.85;
-    }
-
-    // 4. Parrot idle head turn every few seconds
+    // 3. Parrot idle head turn every few seconds
     if (parrotHeadRef.current) {
       const cycle = Math.sin(t * 0.85) * 0.45 + Math.sin(t * 2.1) * 0.12;
       parrotHeadRef.current.rotation.y = cycle;
@@ -322,42 +318,8 @@ export default function Landmarks() {
         </mesh>
       </group>
 
-      {/* 5. SKULL ROCK — large carved skull rock with deep dark eye sockets */}
-      <group position={coords.skull} rotation={[0.08, -0.45, 0]}>
-        {/* Rocky base plinth */}
-        <InkToonMesh color="#806749" outlineScale={1.05} position={[0, 0.14, 0]} scale={[1.15, 0.65, 1.05]}>
-          <dodecahedronGeometry args={[0.58, 0]} />
-        </InkToonMesh>
-        {/* Cranium dome */}
-        <InkToonMesh color="#c4ab82" outlineScale={1.06} position={[0, 0.64, 0]} scale={[0.96, 1.05, 0.94]}>
-          <sphereGeometry args={[0.46, 12, 10]} />
-        </InkToonMesh>
-        {/* Cheekbones & jaw */}
-        <InkToonMesh color="#b69b72" outlineScale={1.06} position={[0, 0.36, 0.18]} scale={[0.82, 0.62, 0.62]}>
-          <boxGeometry args={[0.58, 0.36, 0.45]} />
-        </InkToonMesh>
-        {/* Dark recessed eye sockets */}
-        <mesh position={[-0.14, 0.62, 0.39]} scale={[1, 1.15, 0.5]}>
-          <sphereGeometry args={[0.1, 10, 10]} />
-          <meshBasicMaterial color="#1a110a" />
-        </mesh>
-        <mesh position={[0.14, 0.62, 0.39]} scale={[1, 1.15, 0.5]}>
-          <sphereGeometry args={[0.1, 10, 10]} />
-          <meshBasicMaterial color="#1a110a" />
-        </mesh>
-        {/* Nasal cavity */}
-        <mesh position={[0, 0.47, 0.41]} rotation={[0, 0, Math.PI]}>
-          <coneGeometry args={[0.055, 0.11, 4]} />
-          <meshBasicMaterial color="#1a110a" />
-        </mesh>
-        {/* Carved teeth indentations */}
-        {[-0.14, -0.05, 0.05, 0.14].map((tx, i) => (
-          <mesh key={i} position={[tx, 0.31, 0.37]}>
-            <boxGeometry args={[0.055, 0.08, 0.04]} />
-            <meshBasicMaterial color="#2b1e13" />
-          </mesh>
-        ))}
-      </group>
+      {/* 5. SKULL ROCK — deformed cranium, angled sockets, open jaw, rock pillar & palm */}
+      <SkullRock position={coords.skull} />
 
       {/* 6. PIRATE'S LOOKOUT — wooden watchtower with waving black pirate flag */}
       <group position={coords.lookout}>
@@ -400,80 +362,15 @@ export default function Landmarks() {
         </mesh>
       </group>
 
-      {/* 7. CAVE OF WHIRLPOOL — cave mouth cut into cliff with stalactites & entrance swirl */}
-      <group name="cave-of-whirlpool">
-        <group position={coords.cave} rotation={[0, 0.06, 0]}>
-          {/* Cliff arch framing the cave */}
-          <InkToonMesh color="#7b6246" outlineScale={1.05} position={[0, 0.34, -0.06]} scale={[1.3, 1.0, 0.85]}>
-            <dodecahedronGeometry args={[0.56, 0]} />
-          </InkToonMesh>
-          {/* Pitch-black cave mouth interior */}
-          <mesh position={[0, 0.24, 0.24]} scale={[1.05, 0.95, 0.6]}>
-            <sphereGeometry args={[0.32, 12, 10, 0, Math.PI * 2, 0, Math.PI * 0.55]} />
-            <meshBasicMaterial color="#160f09" side={THREE.DoubleSide} />
-          </mesh>
-          <mesh position={[0, 0.16, 0.35]}>
-            <circleGeometry args={[0.28, 14, 0, Math.PI]} />
-            <meshBasicMaterial color="#140d07" />
-          </mesh>
-          {/* Hanging stalactites across the arch */}
-          {[-0.16, -0.06, 0.04, 0.14].map((sx, i) => (
-            <mesh key={i} position={[sx, 0.34, 0.37]} rotation={[Math.PI, 0, 0]}>
-              <coneGeometry args={[0.032, 0.12 + (i % 2) * 0.04, 5]} />
-              <meshToonMaterial color="#967e5d" gradientMap={toonGradient} />
-            </mesh>
-          ))}
-        </group>
+      {/* 7. CAVE OF WHIRLPOOL — rocky cliff with arched opening, stalactites & swirl */}
+      <CaveOfWhirlpool
+        cavePosition={coords.cave}
+        entrancePosition={coords.caveEntrance}
+        whirlpoolTex={whirlpoolTex}
+      />
 
-        {/* Faint swirling whirlpool at cave entrance */}
-        <mesh
-          ref={whirlpoolRef}
-          position={coords.caveEntrance}
-          rotation={[-Math.PI / 2, 0, 0]}
-        >
-          <planeGeometry args={[0.88, 0.88]} />
-          <meshBasicMaterial map={whirlpoolTex} transparent opacity={0.85} depthWrite={false} />
-        </mesh>
-      </group>
-
-      {/* 8. TREASURE COVE — open wooden chest filled with gold + red X on the sand */}
-      <group name="treasure-cove">
-        <group position={coords.chest} rotation={[0, 0.35, 0]}>
-          {/* Chest base */}
-          <InkToonMesh color="#7b4822" outlineScale={1.08} position={[0, 0.1, 0]}>
-            <boxGeometry args={[0.38, 0.2, 0.26]} />
-          </InkToonMesh>
-          {/* Gold straps */}
-          <mesh position={[0, 0.1, 0]}>
-            <boxGeometry args={[0.39, 0.05, 0.27]} />
-            <meshToonMaterial color="#c9a13b" gradientMap={toonGradient} />
-          </mesh>
-          {/* Heap of gold coins */}
-          <mesh position={[0, 0.21, 0]} scale={[1.1, 0.55, 0.8]}>
-            <sphereGeometry args={[0.14, 8, 6]} />
-            <meshToonMaterial color="#e0b643" gradientMap={toonGradient} map={noiseMap} />
-          </mesh>
-          {/* Open lid */}
-          <InkToonMesh
-            color="#6b3d1b"
-            outlineScale={1.08}
-            position={[0, 0.26, -0.14]}
-            rotation={[-0.75, 0, 0]}
-          >
-            <boxGeometry args={[0.38, 0.12, 0.24]} />
-          </InkToonMesh>
-        </group>
-
-        {/* Red X painted on the sand */}
-        <group position={coords.redX} rotation={[-Math.PI / 2, 0, 0]}>
-          <InkToonMesh color="#b3261e" outlineScale={1.1} position={[0, 0, 0.01]} rotation={[0, 0, Math.PI / 4]}>
-            <boxGeometry args={[0.42, 0.095, 0.025]} />
-          </InkToonMesh>
-          <InkToonMesh color="#b3261e" outlineScale={1.1} position={[0, 0, 0.01]} rotation={[0, 0, -Math.PI / 4]}>
-            <boxGeometry args={[0.42, 0.095, 0.025]} />
-          </InkToonMesh>
-        </group>
-      </group>
+      {/* 8. TREASURE COVE — open wooden chest, overflowing instanced coins & red X */}
+      <TreasureCove chestPosition={coords.chest} redXPosition={coords.redX} />
     </group>
   );
 }
