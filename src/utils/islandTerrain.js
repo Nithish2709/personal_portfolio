@@ -35,9 +35,9 @@ export const MARKER_LANDMARK_REFS = {
   2: { refX: 368, refY: 46, yOffset: 0.48 },  // On Parrot Point ridge beside palm & parrot
   3: { refX: 402, refY: 124, yOffset: 0.45 }, // On Jungle Pass bridge/ridge
   4: { refX: 336, refY: 158, yOffset: 0.48 }, // Directly on the Hidden Waterfall cascade
-  5: { refX: 474, refY: 178, yOffset: 0.52 }, // On Skull Rock headland
+  5: { refX: 464, refY: 184, yOffset: 0.56 }, // Beside left-facing Skull Rock on eastern stack
   6: { refX: 210, refY: 232, yOffset: 0.52 }, // On Pirate's Lookout watchtower bluff
-  7: { refX: 284, refY: 240, yOffset: 0.50 }, // On Cave of Whirlpool cliff mouth
+  7: { refX: 336, refY: 237, yOffset: 0.36 }, // Cave mouth center, directly south of Waterfall (4)
   8: { refX: 474, refY: 284, yOffset: 0.40 }, // On Treasure Cove beach between chest and X
 };
 

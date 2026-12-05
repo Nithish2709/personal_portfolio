@@ -141,8 +141,8 @@ export default function Landmarks() {
     () => ({
       skull: worldPos(494, 184, 0),
       lookout: worldPos(198, 232, 0),
-      cave: worldPos(290, 240, 0),
-      caveEntrance: worldPos(290, 256, 0.04),
+      cave: worldPos(336, 234, 0),
+      caveEntrance: worldPos(336, 246, 0.04),
       chest: worldPos(454, 282, 0),
       redX: worldPos(494, 284, 0.02),
       waterfallTop: worldPos(336, 134, 0),

@@ -8,38 +8,49 @@ function createSkullBoneTexture() {
   canvas.height = size;
   const ctx = canvas.getContext('2d');
 
-  // Warm off-white to tan gradient wash (#d9c8a0 -> #b8a278)
+  // Aged ivory to tan gradient (#d8c9a0 -> #a88e62)
   const grad = ctx.createLinearGradient(0, 0, 0, size);
-  grad.addColorStop(0, '#d9c8a0');
-  grad.addColorStop(0.55, '#cbb68c');
-  grad.addColorStop(1, '#b8a278');
+  grad.addColorStop(0, '#d8c9a0');
+  grad.addColorStop(0.55, '#c2ae82');
+  grad.addColorStop(1, '#a88e62');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
 
-  // Subtle weathered mottling
+  // Dirty weathered patches at temples and jaw sides
+  ctx.fillStyle = 'rgba(72, 54, 34, 0.34)';
+  ctx.beginPath();
+  ctx.ellipse(22, 62, 16, 22, 0.2, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(106, 62, 16, 22, -0.2, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(64, 47, 29, 0.38)';
+  ctx.fillRect(0, 96, size, 32);
+
+  // Subtle bone pitting & stains
   let seed = 3107;
   const rand = () => {
     seed = (seed * 16807) % 2147483647;
     return (seed - 1) / 2147483646;
   };
-  for (let i = 0; i < 90; i++) {
-    ctx.fillStyle = rand() > 0.5 ? 'rgba(130, 104, 72, 0.12)' : 'rgba(242, 232, 206, 0.14)';
+  for (let i = 0; i < 110; i++) {
+    ctx.fillStyle = rand() > 0.45 ? 'rgba(84, 62, 38, 0.16)' : 'rgba(236, 224, 190, 0.14)';
     ctx.beginPath();
-    ctx.arc(rand() * size, rand() * size, 3 + rand() * 8, 0, Math.PI * 2);
+    ctx.arc(rand() * size, rand() * size, 2 + rand() * 7, 0, Math.PI * 2);
     ctx.fill();
   }
 
-  // Dark brown cracks (#4a3a28)
-  ctx.strokeStyle = '#4a3a28';
-  ctx.lineWidth = 1.6;
+  // Darker fracture cracks (#3a2a1a)
+  ctx.strokeStyle = '#3a2a1a';
+  ctx.lineWidth = 1.9;
   ctx.lineCap = 'round';
   const cracks = [
-    [[22, 18], [30, 32], [26, 46], [35, 58]],
-    [[30, 32], [42, 37]],
-    [[88, 14], [82, 29], [90, 44], [84, 56]],
-    [[54, 12], [58, 25], [53, 35]],
-    [[14, 76], [28, 84], [36, 98]],
-    [[96, 72], [85, 86], [91, 102]],
+    [[20, 16], [28, 30], [24, 46], [34, 60]],
+    [[28, 30], [42, 36]],
+    [[90, 14], [83, 29], [91, 44], [84, 58]],
+    [[56, 10], [60, 24], [54, 35]],
+    [[14, 78], [28, 86], [37, 102]],
+    [[102, 74], [88, 88], [94, 104]],
   ];
   cracks.forEach((pts) => {
     ctx.beginPath();
@@ -66,7 +77,6 @@ function createWoodGrainTexture() {
   ctx.fillStyle = '#6b4423';
   ctx.fillRect(0, 0, size, size);
 
-  // Plank seams & darker wood grain lines
   ctx.fillStyle = '#472b13';
   for (let y = 0; y < size; y += 24) {
     ctx.fillRect(0, y, size, 2.2);
@@ -93,7 +103,7 @@ let cachedMaterials = null;
 
 /**
  * Shared reusable material set across Skull Rock (5), Cave of Whirlpool (7),
- * and Treasure Cove (8) to minimize shader programs and draw overhead.
+ * and Treasure Cove (8).
  */
 export function getLandmarkMaterials() {
   if (cachedMaterials) return cachedMaterials;
@@ -107,16 +117,23 @@ export function getLandmarkMaterials() {
       color: '#ffffff',
       map: boneTex,
       gradientMap: toonGradient,
+      flatShading: true,
+    }),
+    boneGrime: new THREE.MeshToonMaterial({
+      color: '#8e754d',
+      gradientMap: toonGradient,
+      flatShading: true,
     }),
     boneCrack: new THREE.MeshBasicMaterial({
-      color: '#4a3a28',
+      color: '#3a2a1a',
     }),
     teeth: new THREE.MeshToonMaterial({
-      color: '#e8dcc0',
+      color: '#e6d7a8',
       gradientMap: toonGradient,
+      flatShading: true,
     }),
     eyeSocket: new THREE.MeshBasicMaterial({
-      color: '#1a1410',
+      color: '#0d0a08',
     }),
     caveInterior: new THREE.MeshBasicMaterial({
       color: '#0b0805',
@@ -137,6 +154,22 @@ export function getLandmarkMaterials() {
       gradientMap: toonGradient,
       flatShading: true,
     }),
+    cliffMoss: new THREE.MeshToonMaterial({
+      color: '#3e6233',
+      gradientMap: toonGradient,
+      flatShading: true,
+    }),
+    cliffSand: new THREE.MeshToonMaterial({
+      color: '#d8b878',
+      gradientMap: toonGradient,
+      flatShading: true,
+    }),
+    caveStream: new THREE.MeshToonMaterial({
+      color: '#3b7982',
+      gradientMap: toonGradient,
+      transparent: true,
+      opacity: 0.88,
+    }),
     wood: new THREE.MeshToonMaterial({
       color: '#ffffff',
       map: woodTex,
@@ -154,7 +187,7 @@ export function getLandmarkMaterials() {
       flatShading: true,
     }),
     coinGold: new THREE.MeshPhongMaterial({
-      color: '#ffffff', // Multiplied with per-instance #d4a017..#f2c94c colors
+      color: '#ffffff',
       specular: '#fff1b5',
       shininess: 32,
       flatShading: true,
