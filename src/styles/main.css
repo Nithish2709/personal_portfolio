@@ -1,5 +1,7 @@
 :root {
   --parchment: #e4cc96;
+  --parchment-light: #f3e2b8;
+  --parchment-dark: #c9a769;
   --ink-brown: #3b2a1a;
   --forest-green: #2f5d3a;
   --sand: #d8b878;
@@ -24,7 +26,7 @@ body,
   overflow: hidden;
   background-color: var(--parchment);
   color: var(--ink-brown);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
 }
 
 .map-page {
@@ -38,7 +40,334 @@ body,
   height: 100%;
 }
 
-/* Clickable 3D-anchored marker button (minimum 44x44px hit target) */
+/* Warm aged-parchment vignette around viewport edges */
+.parchment-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(228, 204, 150, 0) 56%,
+      rgba(138, 94, 46, 0.24) 84%,
+      rgba(68, 41, 16, 0.56) 100%
+    );
+  box-shadow: inset 0 0 42px rgba(59, 42, 26, 0.45);
+}
+
+/* Overlay container sits above canvas without blocking drag/orbit */
+.map-overlays {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+}
+
+/* =========================================================
+   Title Banner (top-left)
+   ========================================================= */
+.map-title {
+  position: absolute;
+  top: 10px;
+  left: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(320px, 42vw);
+  user-select: none;
+}
+
+.map-title__skull {
+  position: relative;
+  z-index: 3;
+  margin-bottom: -10px;
+  color: var(--ink-brown);
+}
+
+.map-title__skull-svg {
+  width: 28px;
+  height: 28px;
+  filter: drop-shadow(0 2px 2px rgba(59, 42, 26, 0.35));
+}
+
+.map-title__ribbon {
+  position: relative;
+  z-index: 2;
+  padding: 8px 26px 9px;
+  background: linear-gradient(180deg, #ecd39e 0%, #d9b677 100%);
+  border: 2.5px solid var(--ink-brown);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 232, 0.65),
+    0 5px 12px rgba(59, 42, 26, 0.32);
+  transform: perspective(360px) rotateX(6deg);
+}
+
+.map-title__ribbon::before,
+.map-title__ribbon::after {
+  content: '';
+  position: absolute;
+  top: 9px;
+  width: 20px;
+  height: 100%;
+  background: #bd9555;
+  border: 2px solid var(--ink-brown);
+  z-index: -1;
+}
+
+.map-title__ribbon::before {
+  left: -15px;
+  border-radius: 3px 0 0 3px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 28% 50%);
+}
+
+.map-title__ribbon::after {
+  right: -15px;
+  border-radius: 0 3px 3px 0;
+  clip-path: polygon(0 0, 100% 0, 72% 50%, 100% 100%, 0 100%);
+}
+
+.map-title__heading {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.08;
+  color: var(--ink-brown);
+  text-shadow: 0 1px 0 rgba(255, 248, 224, 0.65);
+}
+
+.map-title__subribbon {
+  position: relative;
+  z-index: 1;
+  margin-top: -4px;
+  padding: 4px 18px 5px;
+  background: linear-gradient(180deg, #e5c68a 0%, #cda562 100%);
+  border: 2px solid var(--ink-brown);
+  border-radius: 0 0 5px 5px;
+  box-shadow: 0 3px 8px rgba(59, 42, 26, 0.25);
+  font-size: clamp(0.65rem, 1vw, 0.8rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   Compass Rose (left side)
+   ========================================================= */
+.map-compass {
+  position: absolute;
+  top: clamp(118px, 23vh, 175px);
+  left: clamp(24px, 4.5vw, 68px);
+  width: clamp(86px, 10vw, 126px);
+  height: clamp(86px, 10vw, 126px);
+  filter: drop-shadow(0 3px 6px rgba(59, 42, 26, 0.24));
+}
+
+.map-compass__svg {
+  width: 100%;
+  height: 100%;
+}
+
+.map-compass__label {
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--ink-brown);
+}
+
+/* =========================================================
+   Parchment Note Card (top-right)
+   ========================================================= */
+.map-note {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: min(195px, 24vw);
+  padding: 14px 15px 15px;
+  background: linear-gradient(165deg, #f0dcaf 0%, #dfc084 65%, #cfa867 100%);
+  border: 2px solid var(--ink-brown);
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 12px rgba(132, 88, 40, 0.25),
+    0 5px 14px rgba(59, 42, 26, 0.3);
+  pointer-events: auto;
+}
+
+.map-note__text {
+  margin: 0;
+  font-size: clamp(0.76rem, 1.05vw, 0.9rem);
+  line-height: 1.38;
+  text-align: center;
+  font-style: italic;
+  color: var(--ink-brown);
+}
+
+.map-note__close {
+  display: none;
+  position: absolute;
+  top: 2px;
+  right: 6px;
+  border: none;
+  background: transparent;
+  color: var(--ink-brown);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px;
+}
+
+/* =========================================================
+   Legend Box (bottom-left)
+   ========================================================= */
+.map-legend {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  width: min(226px, 24vw);
+  pointer-events: auto;
+}
+
+.map-legend__mobile-toggle {
+  display: none;
+}
+
+.map-legend__scroll {
+  padding: 12px 14px 13px;
+  background: linear-gradient(170deg, #eedab0 0%, #ddbe82 70%, #cfa866 100%);
+  border: 2.2px solid var(--ink-brown);
+  border-radius: 5px;
+  box-shadow:
+    inset 0 0 14px rgba(132, 88, 40, 0.25),
+    0 6px 16px rgba(59, 42, 26, 0.32);
+}
+
+.map-legend__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.map-legend__rule {
+  flex: 1;
+  height: 1.5px;
+  background-color: var(--ink-brown);
+  opacity: 0.7;
+}
+
+.map-legend__title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-brown);
+}
+
+.map-legend__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.map-legend__item {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 3px 5px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink-brown);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.map-legend__item:hover,
+.map-legend__item:focus-visible,
+.map-legend__item.is-selected {
+  background-color: rgba(255, 246, 218, 0.65);
+  border-color: var(--ink-brown);
+}
+
+.map-legend__item:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+.map-legend__num {
+  min-width: 16px;
+}
+
+.map-legend__warning {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1.5px solid rgba(59, 42, 26, 0.45);
+  text-align: center;
+}
+
+.map-legend__warning-head {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.map-legend__beware {
+  color: var(--danger-red);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.map-legend__warning-skull {
+  width: 19px;
+  height: 19px;
+  color: var(--ink-brown);
+}
+
+.map-legend__warning-body {
+  margin: 3px 0 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink-brown);
+  line-height: 1.25;
+}
+
+/* =========================================================
+   Anchor Icon (bottom-right)
+   ========================================================= */
+.map-anchor {
+  position: absolute;
+  bottom: 18px;
+  right: 22px;
+  width: clamp(54px, 6vw, 74px);
+  height: clamp(60px, 6.6vw, 82px);
+  filter: drop-shadow(0 3px 5px rgba(59, 42, 26, 0.28));
+}
+
+.map-anchor__svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* =========================================================
+   3D-Anchored Clickable Markers (minimum 44x44px hit target)
+   ========================================================= */
 .map-marker {
   position: relative;
   display: inline-flex;
@@ -62,7 +391,7 @@ body,
   width: 30px;
   height: 30px;
   border-radius: 999px;
-  background-color: #f7eed6;
+  background-color: #f8efd6;
   border: 2.5px solid var(--ink-brown);
   box-shadow:
     0 0 0 2px #fffdf5,
@@ -114,7 +443,7 @@ body,
   border-radius: 999px;
 }
 
-/* Temporary feedback pill for Steps 1–3 marker clicks */
+/* Selection feedback pill */
 .selection-pill {
   position: fixed;
   bottom: 16px;
@@ -125,15 +454,98 @@ body,
   gap: 10px;
   padding: 8px 16px;
   border-radius: 6px;
-  background-color: rgba(244, 226, 184, 0.95);
+  background-color: rgba(244, 226, 184, 0.96);
   border: 2px solid var(--ink-brown);
   box-shadow: 0 4px 14px rgba(59, 42, 26, 0.25);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   z-index: 20;
 }
 
 .selection-pill__route {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--forest-green);
+}
+
+/* =========================================================
+   Responsive layout (< 1024px)
+   ========================================================= */
+@media (max-width: 1023px) {
+  .map-title {
+    width: auto;
+    max-width: 62vw;
+    left: 12px;
+    top: 8px;
+  }
+
+  .map-title__ribbon {
+    padding: 6px 14px;
+  }
+
+  .map-title__ribbon::before,
+  .map-title__ribbon::after {
+    display: none;
+  }
+
+  .map-compass {
+    top: 88px;
+    left: 12px;
+    width: 68px;
+    height: 68px;
+  }
+
+  .map-note {
+    top: 10px;
+    right: 10px;
+    width: min(175px, 34vw);
+    padding: 12px 22px 10px 10px;
+  }
+
+  .map-note__close {
+    display: block;
+  }
+
+  .map-legend {
+    left: 10px;
+    bottom: 10px;
+    width: min(260px, 74vw);
+  }
+
+  .map-legend__mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px;
+    border-radius: 5px;
+    background: #eedab0;
+    border: 2px solid var(--ink-brown);
+    color: var(--ink-brown);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(59, 42, 26, 0.28);
+  }
+
+  .map-legend__scroll {
+    display: none;
+    margin-top: 6px;
+    max-height: 46vh;
+    overflow-y: auto;
+  }
+
+  .map-legend.is-open .map-legend__scroll {
+    display: block;
+  }
+
+  .map-anchor {
+    width: 44px;
+    height: 50px;
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .selection-pill {
+    bottom: 58px;
+    font-size: 0.8rem;
+  }
 }

@@ -2,13 +2,17 @@ import { useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import content from '../content/content.json';
 import CameraRig from '../components/CameraRig';
+import Clouds from '../components/Clouds';
 import Island from '../components/Island';
+import Landmarks from '../components/Landmarks';
 import Markers from '../components/Markers';
+import Overlays from '../components/Overlays';
 import Sea from '../components/Sea';
+import SeaMonster from '../components/SeaMonster';
+import Ships from '../components/Ships';
 
 /**
- * Homepage containing the 3D Treasure Island scene.
- * Overlays, dashed trail, and Mini-Me walk are added in Steps 4–6.
+ * Homepage containing the hand-painted 3D Treasure Island map and 2D HTML overlays.
  */
 export default function Home() {
   const [selectedMarker, setSelectedMarker] = useState(null);
@@ -23,7 +27,7 @@ export default function Home() {
         <Canvas
           shadows
           dpr={[1, 1.5]}
-          camera={{ position: [0.3, 11.8, 10.6], fov: 38, near: 0.1, far: 100 }}
+          camera={{ position: [0.2, 16.5, 14.8], fov: 38, near: 0.1, far: 100 }}
         >
           {/* Aged parchment background */}
           <color attach="background" args={['#e4cc96']} />
@@ -37,11 +41,16 @@ export default function Home() {
             shadow-mapSize-width={1024}
             shadow-mapSize-height={1024}
           />
-          <hemisphereLight args={['#bcd6e0', '#8f754f', 0.5]} />
-          <ambientLight color="#ffe8bc" intensity={0.25} />
+          <hemisphereLight args={['#bcd6e0', '#8f754f', 0.55]} />
+          <ambientLight color="#ffe8bc" intensity={0.28} />
 
           <Sea />
           <Island />
+          <Landmarks />
+          <Ships />
+          <SeaMonster />
+          <Clouds />
+
           <Markers
             markers={content.markers}
             selectedId={selectedMarker?.id ?? null}
@@ -52,7 +61,15 @@ export default function Home() {
         </Canvas>
       </div>
 
-      {/* Temporary selection feedback bar for Steps 1–3 verification */}
+      {/* 2D HTML Map Overlays */}
+      <Overlays
+        site={content.site}
+        markers={content.markers}
+        selectedId={selectedMarker?.id ?? null}
+        onSelectMarker={setSelectedMarker}
+      />
+
+      {/* Selection feedback pill */}
       {selectedMarker && (
         <aside className="selection-pill" aria-live="polite">
           <strong>
