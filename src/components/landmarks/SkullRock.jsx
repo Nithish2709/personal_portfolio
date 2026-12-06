@@ -4,16 +4,17 @@ import { getLandmarkMaterials } from './sharedMaterials';
 
 /**
  * Marker 5: Skull Rock (facing LEFT toward the island's center)
- * - Local +Z is the skull face; rotating Y by -1.42 rad (~ -81 deg) aims the face
- *   left (-X) toward the island interior, puts the back on the right (+X) toward
- *   the sea, and exposes the skull's left face profile to the default camera (+Z).
+ * - Deformed angular cranium with flattened crown, widened temples, overhanging brow,
+ *   downward-angled eye sockets (#0d0a08), inverted-heart nasal cavity with sharp ridge,
+ *   prominent cheekbones with dark hollows, 35-deg open jaw, and 10 upper / 9 lower teeth.
+ * - Sits atop a tall weathered #4a3a2c rock stack with rough ridges & seaward palm.
  */
 export default function SkullRock({ position }) {
   const mats = useMemo(() => getLandmarkMaterials(), []);
 
-  // Taller, angular, flat-topped cranium with overhanging brow & prominent cheekbones
+  // Taller, angular cranium with flattened top, widened temples, overhanging brow & cheekbones
   const craniumGeometry = useMemo(() => {
-    const geom = new THREE.SphereGeometry(0.42, 14, 10);
+    const geom = new THREE.SphereGeometry(0.42, 16, 12);
     const pos = geom.attributes.position;
 
     for (let i = 0; i < pos.count; i++) {
@@ -21,43 +22,44 @@ export default function SkullRock({ position }) {
       let y = pos.getY(i);
       let z = pos.getZ(i);
 
-      // Taller than wide angular skull proportions
-      y *= 1.3;
-      x *= 0.84;
+      // Taller than wide skull proportions
+      y *= 1.36;
+      x *= 0.85;
       z *= 0.96;
 
       // Flatten the crown slightly
-      if (y > 0.41) {
-        y = 0.41 + (y - 0.41) * 0.35;
+      if (y > 0.4) {
+        y = 0.4 + (y - 0.4) * 0.32;
       }
 
-      // Angular narrowing at temples & jaw taper
-      if (y < 0.08) {
-        const t = Math.min(1, (0.08 - y) / 0.62);
-        x *= 1 - t * 0.28;
+      // Widen the temples on upper cranium
+      if (y > 0.1 && y < 0.38) {
+        const templeBand = Math.sin(((y - 0.1) / 0.28) * Math.PI);
+        x *= 1 + templeBand * 0.14;
       }
 
-      // Pronounced overhanging brow ridge casting shadow over eye sockets
-      if (y > 0.08 && y < 0.23 && z > 0.14) {
-        z += 0.085;
-        y -= 0.02;
+      // Taper toward lower face/maxilla
+      if (y < 0.06) {
+        const t = Math.min(1, (0.06 - y) / 0.64);
+        x *= 1 - t * 0.3;
       }
 
-      // Hollow out temples on both sides
-      if (Math.abs(x) > 0.24 && y > -0.02 && y < 0.28 && z > -0.05) {
-        x *= 0.85;
+      // Heavy overhanging brow ridge casting shadow over eyes
+      if (y > 0.08 && y < 0.22 && z > 0.12) {
+        z += 0.105;
+        y -= 0.025;
       }
 
-      // Prominent angular cheekbones jutting beneath the eyes
-      if (Math.abs(x) > 0.14 && y > -0.18 && y < -0.02 && z > 0.16) {
-        z += 0.055;
-        x *= 1.1;
+      // Prominent angular cheekbones beneath eye sockets
+      if (Math.abs(x) > 0.13 && y > -0.18 && y < -0.02 && z > 0.16) {
+        z += 0.065;
+        x *= 1.12;
       }
 
-      // Sharp hollow beneath cheekbones
-      if (Math.abs(x) > 0.12 && y <= -0.18 && y > -0.34 && z > 0.1) {
-        x *= 0.84;
-        z -= 0.03;
+      // Dark hollows carved beneath cheekbones
+      if (Math.abs(x) > 0.11 && y <= -0.18 && y > -0.36 && z > 0.08) {
+        x *= 0.8;
+        z -= 0.045;
       }
 
       pos.setXYZ(i, x, y, z);
@@ -67,57 +69,58 @@ export default function SkullRock({ position }) {
     return geom;
   }, []);
 
-  // 9 uneven upper teeth (index 2 and 7 intentionally chipped/shorter; small gap at index 5)
+  // 10 uneven upper teeth (#e6d7a8) with chipped variations
   const upperTeeth = useMemo(
     () => [
-      { x: -0.135, h: 0.058, w: 0.027, tilt: 0.08 },
-      { x: -0.102, h: 0.066, w: 0.028, tilt: 0.03 },
-      { x: -0.070, h: 0.038, w: 0.025, tilt: -0.08 }, // chipped
-      { x: -0.036, h: 0.072, w: 0.028, tilt: 0.02 },
-      { x: -0.004, h: 0.070, w: 0.028, tilt: -0.03 },
-      { x: 0.032, h: 0.062, w: 0.026, tilt: 0.06 },
-      { x: 0.066, h: 0.042, w: 0.024, tilt: -0.09 },  // chipped
-      { x: 0.098, h: 0.065, w: 0.027, tilt: 0.04 },
-      { x: 0.130, h: 0.054, w: 0.026, tilt: -0.05 },
+      { x: -0.142, h: 0.056, w: 0.024, tilt: 0.08 },
+      { x: -0.112, h: 0.066, w: 0.025, tilt: 0.04 },
+      { x: -0.082, h: 0.040, w: 0.023, tilt: -0.08 }, // chipped
+      { x: -0.052, h: 0.072, w: 0.025, tilt: 0.02 },
+      { x: -0.020, h: 0.074, w: 0.025, tilt: -0.02 },
+      { x: 0.012, h: 0.068, w: 0.024, tilt: 0.05 },
+      { x: 0.044, h: 0.038, w: 0.022, tilt: -0.10 },  // chipped
+      { x: 0.074, h: 0.070, w: 0.025, tilt: 0.03 },
+      { x: 0.106, h: 0.062, w: 0.024, tilt: -0.04 },
+      { x: 0.136, h: 0.052, w: 0.023, tilt: 0.07 },
     ],
     []
   );
 
-  // 8 uneven lower teeth (with a sinister missing tooth gap near center-left)
+  // 9 uneven lower teeth (#e6d7a8) with a missing-tooth gap
   const lowerTeeth = useMemo(
     () => [
-      { x: -0.124, h: 0.050, w: 0.025, tilt: -0.06 },
-      { x: -0.092, h: 0.058, w: 0.026, tilt: 0.04 },
-      { x: -0.028, h: 0.062, w: 0.027, tilt: -0.04 }, // gap before this tooth
-      { x: 0.004, h: 0.056, w: 0.026, tilt: 0.05 },
-      { x: 0.036, h: 0.040, w: 0.024, tilt: -0.07 },  // chipped
-      { x: 0.068, h: 0.060, w: 0.026, tilt: 0.02 },
-      { x: 0.098, h: 0.054, w: 0.025, tilt: -0.05 },
-      { x: 0.126, h: 0.046, w: 0.024, tilt: 0.08 },
+      { x: -0.132, h: 0.048, w: 0.023, tilt: -0.06 },
+      { x: -0.102, h: 0.058, w: 0.024, tilt: 0.04 },
+      { x: -0.042, h: 0.064, w: 0.025, tilt: -0.04 }, // missing tooth gap before this
+      { x: -0.012, h: 0.058, w: 0.024, tilt: 0.05 },
+      { x: 0.018, h: 0.040, w: 0.022, tilt: -0.07 },  // chipped
+      { x: 0.048, h: 0.062, w: 0.024, tilt: 0.02 },
+      { x: 0.078, h: 0.056, w: 0.024, tilt: -0.05 },
+      { x: 0.108, h: 0.044, w: 0.022, tilt: 0.07 },
+      { x: 0.134, h: 0.050, w: 0.023, tilt: -0.06 },
     ],
     []
   );
 
   return (
     <group position={position} rotation={[0.04, -1.42, 0]} name="skull-rock">
-      {/* Tall, dark, weathered rock pillar (#4a3a2c) roughly equal height to the 1.5x skull */}
-      <group name="rock-pillar">
-        <mesh position={[0, 0.52, -0.02]} material={mats.pillarRock} castShadow receiveShadow>
-          <cylinderGeometry args={[0.58, 0.82, 1.32, 8]} />
+      {/* Tall dark weathered rock stack (#4a3a2c) with rough ridges */}
+      <group name="rock-stack">
+        <mesh position={[0, 0.56, -0.02]} material={mats.pillarRock} castShadow receiveShadow>
+          <cylinderGeometry args={[0.6, 0.88, 1.48, 8]} />
         </mesh>
-        <mesh position={[0, 0.52, -0.02]} scale={1.035} material={mats.inkOutline}>
-          <cylinderGeometry args={[0.58, 0.82, 1.32, 8]} />
+        <mesh position={[0, 0.56, -0.02]} scale={1.035} material={mats.inkOutline}>
+          <cylinderGeometry args={[0.6, 0.88, 1.48, 8]} />
         </mesh>
 
-        {/* Flat-shaded craggy rock ridges around the pillar */}
         {[
-          [-0.54, 0.46, 0.16, 0.19, 1.08, 0.12],
-          [0.54, 0.48, 0.12, 0.2, 1.12, -0.14],
-          [-0.22, 0.42, 0.52, 0.18, 0.98, 0.06],
-          [0.28, 0.44, -0.48, 0.21, 1.04, -0.09],
+          [-0.58, 0.5, 0.18, 0.21, 1.18, 0.12],
+          [0.58, 0.52, 0.14, 0.22, 1.22, -0.14],
+          [-0.24, 0.46, 0.56, 0.2, 1.08, 0.06],
+          [0.3, 0.48, -0.52, 0.23, 1.14, -0.09],
         ].map(([rx, ry, rz, rad, h, tilt], idx) => (
           <mesh
-            key={`pillar-ridge-${idx}`}
+            key={`stack-ridge-${idx}`}
             position={[rx, ry, rz]}
             rotation={[0, idx * 0.95, tilt]}
             material={mats.pillarRock}
@@ -129,104 +132,100 @@ export default function SkullRock({ position }) {
         ))}
       </group>
 
-      {/* 1.5x larger ominous skull atop the pillar */}
-      <group position={[0, 1.76, 0.06]} scale={1.48}>
+      {/* ~1.5x larger ominous skull atop the rock stack */}
+      <group position={[0, 1.94, 0.06]} scale={1.64}>
         {/* Angular deformed cranium */}
         <mesh geometry={craniumGeometry} material={mats.bone} castShadow receiveShadow />
         <mesh geometry={craniumGeometry} scale={1.04} material={mats.inkOutline} />
 
-        {/* Dirty temple & cheek hollow shading patches */}
+        {/* Temple & jaw stains + dark hollows under prominent cheekbones */}
         {[-1, 1].map((side) => (
           <group key={`hollows-${side}`}>
             <mesh
-              position={[side * 0.27, 0.12, 0.06]}
-              scale={[0.35, 0.85, 0.7]}
+              position={[side * 0.29, 0.14, 0.05]}
+              scale={[0.38, 0.9, 0.72]}
               material={mats.boneGrime}
             >
               <dodecahedronGeometry args={[0.12, 0]} />
             </mesh>
-            {/* Dark hollow beneath prominent cheekbone */}
             <mesh
-              position={[side * 0.19, -0.21, 0.2]}
-              rotation={[0.2, side * 0.3, 0]}
-              scale={[0.8, 0.65, 0.5]}
+              position={[side * 0.195, -0.22, 0.21]}
+              rotation={[0.22, side * 0.32, 0]}
+              scale={[0.85, 0.65, 0.52]}
               material={mats.eyeSocket}
             >
-              <sphereGeometry args={[0.072, 6, 5]} />
+              <sphereGeometry args={[0.076, 6, 5]} />
             </mesh>
           </group>
         ))}
 
-        {/* Overhanging sharp brow ridge casting shadow over eyes */}
+        {/* Overhanging brow ridge casting deep shadow over eye sockets */}
         <mesh
-          position={[0, 0.14, 0.34]}
-          rotation={[0.18, 0, 0]}
+          position={[0, 0.145, 0.355]}
+          rotation={[0.24, 0, 0]}
           material={mats.bone}
           castShadow
         >
-          <boxGeometry args={[0.46, 0.075, 0.14]} />
+          <boxGeometry args={[0.48, 0.075, 0.15]} />
         </mesh>
 
         {/* Upper maxilla & tooth arch */}
         <mesh position={[0, -0.34, 0.19]} material={mats.bone} castShadow receiveShadow>
-          <boxGeometry args={[0.31, 0.14, 0.24]} />
+          <boxGeometry args={[0.32, 0.14, 0.24]} />
         </mesh>
 
-        {/* Flat dark-brown surface fracture lines (#3a2a1a) */}
-        <mesh position={[0.19, 0.28, 0.28]} rotation={[0.12, 0.45, -0.4]} material={mats.boneCrack}>
+        {/* Dark surface cracks (#3a2a1a) */}
+        <mesh position={[0.21, 0.28, 0.27]} rotation={[0.12, 0.45, -0.4]} material={mats.boneCrack}>
+          <boxGeometry args={[0.014, 0.24, 0.014]} />
+        </mesh>
+        <mesh position={[-0.19, 0.26, 0.28]} rotation={[0.1, -0.4, 0.44]} material={mats.boneCrack}>
           <boxGeometry args={[0.014, 0.22, 0.014]} />
         </mesh>
-        <mesh position={[-0.17, 0.26, 0.29]} rotation={[0.1, -0.4, 0.44]} material={mats.boneCrack}>
-          <boxGeometry args={[0.014, 0.2, 0.014]} />
-        </mesh>
 
-        {/* Deep, angled near-black eye sockets (#0d0a08), ~30% of cranium width */}
+        {/* Large deep eye sockets (#0d0a08) angled downward toward the nose */}
         {[-1, 1].map((side) => (
           <group
             key={`eye-${side}`}
-            position={[side * 0.132, 0.03, 0.33]}
-            rotation={[0.12, side * 0.16, side * -0.22]}
+            position={[side * 0.135, 0.025, 0.335]}
+            rotation={[0.16, side * 0.16, side * 0.24]}
           >
-            {/* Sharp inner brow rim */}
-            <mesh scale={[1.18, 1.05, 0.55]} material={mats.boneCrack}>
-              <sphereGeometry args={[0.108, 9, 7]} />
+            {/* Sharp inner brow-side edge */}
+            <mesh position={[0, 0.015, 0]} scale={[1.22, 1.0, 0.56]} material={mats.boneCrack}>
+              <sphereGeometry args={[0.106, 9, 7]} />
             </mesh>
             {/* Deep near-black socket */}
-            <mesh position={[0, -0.006, 0.015]} scale={[1.04, 0.92, 0.48]} material={mats.eyeSocket}>
+            <mesh position={[0, -0.006, 0.016]} scale={[1.08, 0.88, 0.48]} material={mats.eyeSocket}>
               <sphereGeometry args={[0.098, 9, 7]} />
             </mesh>
           </group>
         ))}
 
-        {/* Inverted-heart nasal cavity (narrow top, sharp ridge between nostrils) */}
-        <group position={[0, -0.14, 0.345]}>
-          {/* Narrow upper bridge */}
-          <mesh position={[0, 0.04, 0]} scale={[0.7, 1.2, 0.55]} material={mats.eyeSocket}>
-            <coneGeometry args={[0.038, 0.08, 3]} />
+        {/* Inverted-heart nasal cavity with sharp central ridge */}
+        <group position={[0, -0.14, 0.35]}>
+          <mesh position={[0, 0.042, 0]} scale={[0.72, 1.25, 0.55]} material={mats.eyeSocket}>
+            <coneGeometry args={[0.04, 0.085, 3]} />
           </mesh>
-          {/* Twin dark nostril lobes */}
-          <mesh position={[-0.025, -0.022, 0.005]} material={mats.eyeSocket}>
-            <sphereGeometry args={[0.026, 6, 6]} />
+          <mesh position={[-0.026, -0.024, 0.006]} material={mats.eyeSocket}>
+            <sphereGeometry args={[0.028, 6, 6]} />
           </mesh>
-          <mesh position={[0.025, -0.022, 0.005]} material={mats.eyeSocket}>
-            <sphereGeometry args={[0.026, 6, 6]} />
+          <mesh position={[0.026, -0.024, 0.006]} material={mats.eyeSocket}>
+            <sphereGeometry args={[0.028, 6, 6]} />
           </mesh>
-          {/* Sharp central nasal ridge between nostrils */}
-          <mesh position={[0, -0.01, 0.02]} material={mats.bone}>
-            <boxGeometry args={[0.014, 0.085, 0.024]} />
+          <mesh position={[0, -0.01, 0.022]} material={mats.bone}>
+            <boxGeometry args={[0.014, 0.088, 0.025]} />
           </mesh>
         </group>
 
-        {/* Dark mouth recess behind open teeth */}
-        <mesh position={[0, -0.43, 0.16]} material={mats.eyeSocket}>
-          <boxGeometry args={[0.27, 0.17, 0.22]} />
+        {/* Dark mouth cavity behind open teeth */}
+        <mesh position={[0, -0.44, 0.16]} material={mats.eyeSocket}>
+          <boxGeometry args={[0.28, 0.2, 0.23]} />
         </mesh>
 
-        {/* 9 separate uneven upper teeth (#e6d7a8) */}
+        {/* 10 separate uneven upper teeth */}
         {upperTeeth.map((tooth, idx) => (
           <mesh
             key={`ut-${idx}`}
-            position={[tooth.x, -0.415 - (0.072 - tooth.h) * 0.25, 0.295]}
+            position={[tooth.x, -0.415 - (0.074 - tooth.h) * 0.25, 0.3]}
             rotation={[0, 0, tooth.tilt]}
             material={mats.teeth}
             castShadow
@@ -235,24 +234,23 @@ export default function SkullRock({ position }) {
           </mesh>
         ))}
 
-        {/* Lower jaw opened ~30 degrees (0.52 rad) with grime shadow & gap between teeth */}
-        <group position={[0, -0.48, 0.12]} rotation={[0.52, 0, 0]}>
-          <mesh position={[0, -0.02, 0.04]} material={mats.boneGrime} castShadow receiveShadow>
-            <boxGeometry args={[0.29, 0.095, 0.25]} />
+        {/* Lower jaw dropped open ~35 degrees (0.61 rad) */}
+        <group position={[0, -0.49, 0.11]} rotation={[0.61, 0, 0]}>
+          <mesh position={[0, -0.022, 0.04]} material={mats.boneGrime} castShadow receiveShadow>
+            <boxGeometry args={[0.3, 0.1, 0.26]} />
           </mesh>
-          <mesh position={[0, -0.02, 0.04]} scale={[1.05, 1.08, 1.05]} material={mats.inkOutline}>
-            <boxGeometry args={[0.29, 0.095, 0.25]} />
+          <mesh position={[0, -0.022, 0.04]} scale={[1.05, 1.08, 1.05]} material={mats.inkOutline}>
+            <boxGeometry args={[0.3, 0.1, 0.26]} />
           </mesh>
-          {/* Chin point */}
-          <mesh position={[0, -0.045, 0.15]} material={mats.bone} castShadow>
-            <boxGeometry args={[0.16, 0.07, 0.06]} />
+          <mesh position={[0, -0.05, 0.155]} material={mats.bone} castShadow>
+            <boxGeometry args={[0.165, 0.075, 0.065]} />
           </mesh>
 
-          {/* 8 separate uneven lower teeth */}
+          {/* 9 separate uneven lower teeth */}
           {lowerTeeth.map((tooth, idx) => (
             <mesh
               key={`lt-${idx}`}
-              position={[tooth.x, 0.052, 0.145]}
+              position={[tooth.x, 0.052, 0.15]}
               rotation={[0, 0, tooth.tilt]}
               material={mats.teeth}
               castShadow
@@ -263,8 +261,8 @@ export default function SkullRock({ position }) {
         </group>
       </group>
 
-      {/* Small palm tree growing from the pillar's top, behind/to the right of the skull */}
-      <group position={[0.04, 1.15, -0.44]} rotation={[0.16, 0.35, -0.18]}>
+      {/* Small palm tree growing from the pillar's top, seaward side (right of skull) */}
+      <group position={[0.04, 1.24, -0.48]} rotation={[0.16, 0.35, -0.18]}>
         <mesh position={[0, 0.26, 0]} material={mats.palmTrunk} castShadow>
           <cylinderGeometry args={[0.032, 0.052, 0.52, 6]} />
         </mesh>

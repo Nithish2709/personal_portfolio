@@ -10,6 +10,7 @@ import Overlays from '../components/Overlays';
 import Sea from '../components/Sea';
 import SeaMonster from '../components/SeaMonster';
 import Ships from '../components/Ships';
+import Trail from '../components/Trail';
 
 /**
  * Homepage containing the hand-painted 3D Treasure Island map and 2D HTML overlays.
@@ -46,6 +47,7 @@ export default function Home({ onNavigate }) {
 
           <Sea />
           <Island />
+          <Trail />
           <Landmarks />
           <Ships />
           <SeaMonster />

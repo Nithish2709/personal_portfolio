@@ -136,11 +136,27 @@ export function getLandmarkMaterials() {
       color: '#0d0a08',
     }),
     caveInterior: new THREE.MeshBasicMaterial({
-      color: '#0b0805',
+      color: '#050403',
       side: THREE.DoubleSide,
+    }),
+    caveGlow: new THREE.MeshBasicMaterial({
+      color: '#2f5d5a',
+      transparent: true,
+      opacity: 0.42,
+    }),
+    caveMist: new THREE.MeshBasicMaterial({
+      color: '#aeb6b5',
+      transparent: true,
+      opacity: 0.22,
+      depthWrite: false,
     }),
     pillarRock: new THREE.MeshToonMaterial({
       color: '#4a3a2c',
+      gradientMap: toonGradient,
+      flatShading: true,
+    }),
+    cliffMain: new THREE.MeshToonMaterial({
+      color: '#5a4d3c',
       gradientMap: toonGradient,
       flatShading: true,
     }),
